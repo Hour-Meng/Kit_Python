@@ -21,9 +21,6 @@ def ds_1(s_lenght: int, color: str):
 
     ds.end_fill()
 
-if ustt is not str:
-    ds.write("You stupid idiot!", font=("Arial", 20, "bold"))
-    t.done()
 
 if ustl < 200:
 
