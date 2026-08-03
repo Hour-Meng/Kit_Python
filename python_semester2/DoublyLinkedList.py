@@ -1,0 +1,71 @@
+class Node:
+    def __init__(self, data):
+
+        self.data = data
+        self.next = None
+        self.prev = None
+
+
+class DoublyLinkedList:
+
+    def __init__(self):
+
+        self.head = None
+        self.tail = None
+
+    def get_len(self):
+        count = 0
+        curr = self.head
+
+        while curr:
+            count += 1
+            curr = curr.next
+
+
+        return count
+
+
+    def inset_at_end(self, data):
+
+        new_node = Node(data)
+        curr = self.head
+
+        # if head doesn't exist
+        if not curr:
+            new_node.next = self.head
+            self.head = new_node
+
+            return self.head
+
+
+        while curr.next:
+            curr = curr.next
+
+        curr.next = new_node
+        new_node.prev = curr
+
+        return self.head
+
+
+    def display(self):
+        curr = self.head
+
+        if not curr:
+            return print(None)
+
+        while curr:
+            print(curr.data, end = " <--> ")
+            curr = curr.next
+
+        print(None)
+
+
+dll = DoublyLinkedList()
+dll.inset_at_end(10)
+dll.inset_at_end(20)
+dll.inset_at_end(30)
+dll.display()
+
+
+print()
+
