@@ -32,19 +32,14 @@ class DoublyLinkedList:
 
         # if head doesn't exist
         if not curr:
-            new_node.next = self.head
-            self.head = new_node
+            self.head = self.tail = new_node
 
             return self.head
 
 
-        while curr.next:
-            curr = curr.next
-
-        curr.next = new_node
-        new_node.prev = curr
-
-        return self.head
+        new_node.prev = self.tail
+        self.tail.next = new_node
+        self.tail = new_node
 
 
     def display(self):
@@ -59,13 +54,18 @@ class DoublyLinkedList:
 
         print(None)
 
+    def display_at_address(self, address):
+        curr = self.head
+
+        for i in range(address-1):
+            curr = curr.next
+
+        return curr.data
+
 
 dll = DoublyLinkedList()
 dll.inset_at_end(10)
 dll.inset_at_end(20)
 dll.inset_at_end(30)
 dll.display()
-
-
-print()
-
+print(dll.display_at_address(2))

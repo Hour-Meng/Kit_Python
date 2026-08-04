@@ -40,6 +40,23 @@ class DoublyLinkedList:
         print(" <-> ".join(element), end=" <-> None\n")
 
 
+    def display_with_address(self):
+        curr = self.head
+        addr = 400
+        box = []
+
+        while curr:
+            prev_addr = addr - 200 if curr.prev else 0
+            next_addr = addr + 200 if curr.next else None
+
+            box.append(f"| {prev_addr} | {curr.data} | {next_addr} |")
+
+            addr += 200
+            curr = curr.next
+
+        print(" <--> ".join(box))
+
+
 """my_list = DoublyLinkedList()
 value = [10,20,30,40]
 
@@ -49,7 +66,9 @@ for val in value:
 my_list.display()"""
 
 
-ls = DoublyLinkedList([10,30,40,50,90])
+ls = DoublyLinkedList(sorted([10,30,40,20,90]))
 
 
 ls.display()
+print()
+ls.display_with_address()
