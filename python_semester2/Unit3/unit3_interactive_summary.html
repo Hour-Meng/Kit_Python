@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3: Linked Lists Masterclass | Interactive Educational Guide</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       THEME & DESIGN SYSTEM (Vanilla CSS Custom Properties)
+       ========================================================================== */
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+      
+      /* Dark Theme (Default) */
+      --bg-body: #0a0f1d;
+      --bg-card: #111827;
+      --bg-card-alt: #162032;
+      --bg-card-subtle: #1e293b;
+      --bg-glass: rgba(17, 24, 39, 0.85);
+      --bg-input: #0d1525;
+      
+      --border-subtle: #1f293d;
+      --border-medium: #2d3b55;
+      --border-focus: #3b82f6;
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --text-accent: #38bdf8;
+      
+      --brand-primary: #3b82f6;
+      --brand-primary-hover: #2563eb;
+      --brand-teal: #0ea5e9;
+      --brand-emerald: #10b981;
+      --brand-amber: #f59e0b;
+      --brand-rose: #f43f5e;
+      --brand-indigo: #6366f1;
+      
+      --node-sll: #3b82f6;
+      --node-dll: #10b981;
+      --node-csll: #f59e0b;
+      --node-cdll: #ec4899;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6);
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      
+      --transition-fast: 0.15s ease;
+      --transition-normal: 0.25s ease;
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f1f5f9;
+      --bg-card-subtle: #e2e8f0;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --bg-input: #ffffff;
+      
+      --border-subtle: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --border-focus: #2563eb;
+      
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --text-accent: #0284c7;
+      
+      --brand-primary: #2563eb;
+      --brand-primary-hover: #1d4ed8;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+      overflow-x: hidden;
+    }
+
+    /* Scroll progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--brand-teal);
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 900;
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--brand-teal);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle-btn, .sandbox-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--bg-card-alt);
+      border-color: var(--border-focus);
+    }
+
+    .sandbox-quick-btn {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .sandbox-quick-btn:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--brand-teal);
+      margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 860px;
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+
+    /* Stat Cards Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-medium);
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Main Layout with Sidebar */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 36px;
+      padding: 40px 0 80px;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      height: calc(100vh - 100px);
+      overflow-y: auto;
+      padding-right: 12px;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--border-medium);
+      border-radius: 4px;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin: 20px 0 8px 12px;
+      font-weight: 700;
+    }
+
+    .sidebar-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-menu li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+      margin-bottom: 2px;
+    }
+
+    .sidebar-menu li a:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .sidebar-menu li a.active {
+      background: var(--bg-card-alt);
+      color: var(--brand-teal);
+      font-weight: 600;
+      border-left: 3px solid var(--brand-teal);
+    }
+
+    .sidebar-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Content Area */
+    .main-content {
+      min-width: 0;
+    }
+
+    .topic-section {
+      margin-bottom: 64px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--brand-teal);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-intro {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Cards & Components */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition-fast);
+    }
+
+    .card-alt {
+      background: var(--bg-card-alt);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    /* Pills / Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .badge-blue { background: rgba(59, 130, 246, 0.12); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .badge-green { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-amber { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-rose { background: rgba(244, 63, 94, 0.12); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .badge-purple { background: rgba(99, 102, 241, 0.12); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+
+    /* Code Blocks & Terminal */
+    .code-wrapper {
+      background: #090d16;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin: 16px 0;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .code-lang-tag {
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    .copy-code-btn {
+      background: transparent;
+      border: 1px solid var(--border-medium);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .copy-code-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-card-alt);
+      border-color: var(--border-focus);
+    }
+
+    pre.code-content {
+      padding: 16px;
+      margin: 0;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    /* Syntax Highlighting Mock */
+    .kw { color: #f43f5e; font-weight: 600; }
+    .fn { color: #38bdf8; font-weight: 600; }
+    .str { color: #34d399; }
+    .num { color: #fbbf24; }
+    .cmt { color: #64748b; font-style: italic; }
+    .var { color: #cbd5e1; }
+    .self { color: #c084fc; font-style: italic; }
+    .op { color: #94a3b8; }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+
+    .dsa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .dsa-table th, .dsa-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .dsa-table th {
+      background: var(--bg-card-alt);
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dsa-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .dsa-table tr:hover td {
+      background: var(--bg-card-alt);
+    }
+
+    .complexity-cell {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .c-o1 { color: #34d399; }
+    .c-on { color: #fbbf24; }
+    .c-on2 { color: #fb7185; }
+
+    /* Callout Boxes */
+    .callout {
+      border-left: 4px solid;
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 16px 0;
+      background: var(--bg-card);
+    }
+
+    .callout-info { border-color: var(--brand-teal); background: rgba(14, 165, 233, 0.06); }
+    .callout-warning { border-color: var(--brand-amber); background: rgba(245, 158, 11, 0.06); }
+    .callout-danger { border-color: var(--brand-rose); background: rgba(244, 63, 94, 0.06); }
+    .callout-success { border-color: var(--brand-emerald); background: rgba(16, 185, 129, 0.06); }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tabs Component */
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      color: var(--text-secondary);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--brand-teal);
+      border-bottom-color: var(--brand-teal);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       INTERACTIVE VISUALIZER COMMON STYLES
+       ========================================================================= */
+    .visualizer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin: 24px 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .visualizer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viz-btn {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .viz-btn:hover:not(:disabled) {
+      background: var(--bg-card-subtle);
+      border-color: var(--border-focus);
+    }
+
+    .viz-btn.primary {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .viz-btn.primary:hover:not(:disabled) {
+      background: var(--brand-primary-hover);
+    }
+
+    .viz-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .input-field {
+      background: var(--bg-input);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .input-field:focus {
+      border-color: var(--border-focus);
+    }
+
+    .speed-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .speed-slider {
+      accent-color: var(--brand-teal);
+      cursor: pointer;
+    }
+
+    /* Node Visualization Canvas / Stage */
+    .viz-stage {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: auto;
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .viz-stage::-webkit-scrollbar {
+      height: 6px;
+    }
+    .viz-stage::-webkit-scrollbar-thumb {
+      background: var(--border-medium);
+      border-radius: 6px;
+    }
+
+    /* Node Chain Rendering */
+    .nodes-container {
+      display: flex;
+      align-items: center;
+      gap: 0px;
+      padding: 20px 10px;
+      position: relative;
+    }
+
+    .node-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .node-box {
+      display: flex;
+      border: 2px solid var(--node-sll);
+      border-radius: var(--radius-md);
+      background: #131d31;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .node-item.highlight .node-box {
+      border-color: #fbbf24;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.4);
+      transform: scale(1.05);
+    }
+
+    .node-item.target .node-box {
+      border-color: #f43f5e;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.4);
+    }
+
+    .node-item.new-node .node-box {
+      border-color: #10b981;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+      animation: pulseGreen 1s infinite alternate;
+    }
+
+    @keyframes pulseGreen {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .node-cell {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+    }
+
+    .cell-data {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: var(--font-mono);
+    }
+
+    .cell-ptr {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border-left: 1px solid var(--border-medium);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .cell-prev-ptr {
+      border-left: none;
+      border-right: 1px solid var(--border-medium);
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .node-addr-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .node-pointer-badge {
+      position: absolute;
+      top: -26px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      animation: bounceBadge 1s infinite alternate ease-in-out;
+    }
+
+    @keyframes bounceBadge {
+      from { transform: translateY(0); }
+      to { transform: translateY(-3px); }
+    }
+
+    .badge-head { background: #3b82f6; color: #fff; }
+    .badge-tail { background: #10b981; color: #fff; }
+    .badge-head-tail { background: #8b5cf6; color: #fff; }
+    .badge-curr { background: #f59e0b; color: #000; }
+    .badge-prev { background: #ec4899; color: #fff; }
+
+    /* Connecting Arrows */
+    .arrow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 40px;
+      position: relative;
+    }
+
+    .arrow-line {
+      width: 100%;
+      height: 2px;
+      background: var(--node-sll);
+      position: relative;
+    }
+
+    .arrow-line::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -4px;
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid var(--node-sll);
+    }
+
+    .arrow-connector.doubly {
+      height: 48px;
+    }
+
+    .arrow-connector.doubly .arrow-line-fwd {
+      width: 100%;
+      height: 2px;
+      background: #3b82f6;
+      position: absolute;
+      top: 14px;
+    }
+
+    .arrow-connector.doubly .arrow-line-fwd::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -4px;
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid #3b82f6;
+    }
+
+    .arrow-connector.doubly .arrow-line-bwd {
+      width: 100%;
+      height: 2px;
+      background: #10b981;
+      position: absolute;
+      bottom: 14px;
+    }
+
+    .arrow-connector.doubly .arrow-line-bwd::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -4px;
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-right: 8px solid #10b981;
+    }
+
+    .null-box {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f43f5e;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px dashed #f43f5e;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Wrap-around Circular Arrow */
+    .circular-wrap-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px dashed #f59e0b;
+      color: #fbbf24;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Log Output / Trace Box */
+    .viz-log {
+      background: #080c14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    .log-step-active {
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    /* Memory Layout Grid Visualizer */
+    .mem-grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .mem-panel {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .mem-panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .array-mem-strip {
+      display: flex;
+      border: 2px solid #3b82f6;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .array-cell {
+      flex: 1;
+      padding: 12px 8px;
+      text-align: center;
+      background: #131d31;
+      border-right: 1px solid var(--border-medium);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      position: relative;
+    }
+    .array-cell:last-child { border-right: none; }
+    .array-cell.active-cache {
+      background: rgba(16, 185, 129, 0.25);
+      border-bottom: 3px solid #10b981;
+    }
+
+    .heap-scattered-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .heap-cell {
+      padding: 8px 4px;
+      text-align: center;
+      background: #131d31;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .heap-cell.occupied {
+      border-color: #38bdf8;
+      background: #1a2744;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .heap-cell.miss {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.15);
+    }
+
+    /* Quiz Widget */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-q-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt-btn {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-medium);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 0.9rem;
+      font-family: var(--font-main);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-opt-btn:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card-subtle);
+    }
+
+    .quiz-opt-btn.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn.wrong {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+    }
+
+    .quiz-feedback {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid #10b981;
+      color: #34d399;
+    }
+
+    .quiz-feedback.wrong {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid #f43f5e;
+      color: #fb7185;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      .mem-grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <div id="progress-bar"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="brand-badge">DSA UNIT 3</span>
+        <span>Linked Lists Masterclass</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#fundamentals">Fundamentals</a></li>
+        <li><a href="#singly">Singly LL</a></li>
+        <li><a href="#doubly">Doubly LL</a></li>
+        <li><a href="#circular">Circular LL</a></li>
+        <li><a href="#sandbox">Sandbox</a></li>
+        <li><a href="#reversal">Reversal</a></li>
+        <li><a href="#comparison">Arrays vs LL</a></li>
+        <li><a href="#pitfalls">Bugs & Pitfalls</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#sandbox" class="sandbox-quick-btn">⚡ Live Sandbox</a>
+        <button id="themeToggle" class="theme-toggle-btn" title="Toggle Light/Dark Theme">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span>●</span> Interactive DSA Learning Engine • Python Semester 2
+      </div>
+      <h1 class="hero-title">Linked Lists: Singly, Doubly, Circular & Real-World Systems</h1>
+      <p class="hero-desc">
+        Master node architectures, memory reference mechanics, $O(1)$ vs $O(n)$ pointer rewiring, in-place reversal algorithms, cache locality trade-offs, and bug autopsies with live visual simulators.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" style="color: var(--node-sll);">4 Architectures</div>
+          <div class="stat-label">Singly, Doubly, Circular Singly, Circular Doubly</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color: var(--brand-emerald);">O(1) Rewiring</div>
+          <div class="stat-label">Head insertions, tail deletions, and pointer flips</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color: var(--brand-teal);">5 Simulators</div>
+          <div class="stat-label">Universal sandbox, 3-pointer reversal, memory layout, queue, infix/postfix</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color: var(--brand-amber);">7 Bug Autopsies</div>
+          <div class="stat-label">Pointer overwrites, Class vs None bugs, Circular loops</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Layout (Sidebar + Main) -->
+  <div class="container app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-section-title">Core Theory</div>
+      <ul class="sidebar-menu">
+        <li><a href="#fundamentals" class="active"><span>1.</span> Fundamentals & Memory <span class="sidebar-badge">Node</span></a></li>
+        <li><a href="#singly"><span>2.</span> Singly Linked List <span class="sidebar-badge">SLL</span></a></li>
+        <li><a href="#doubly"><span>3.</span> Doubly Linked List <span class="sidebar-badge">DLL</span></a></li>
+        <li><a href="#circular"><span>4.</span> Circular Linked Lists <span class="sidebar-badge">CLL</span></a></li>
+      </ul>
+
+      <div class="sidebar-section-title">Interactive Visualizers</div>
+      <ul class="sidebar-menu">
+        <li><a href="#sandbox"><span>5.</span> Universal Sandbox <span class="sidebar-badge">Live</span></a></li>
+        <li><a href="#reversal"><span>6.</span> 3-Pointer Reversal <span class="sidebar-badge">Step</span></a></li>
+        <li><a href="#memory-sim"><span>7.</span> Memory & Cache Locality <span class="sidebar-badge">RAM</span></a></li>
+      </ul>
+
+      <div class="sidebar-section-title">Analysis & Practice</div>
+      <ul class="sidebar-menu">
+        <li><a href="#comparison"><span>8.</span> Array vs Linked List <span class="sidebar-badge">Matrix</span></a></li>
+        <li><a href="#pitfalls"><span>9.</span> Code Autopsies & Bugs <span class="sidebar-badge">Fixes</span></a></li>
+        <li><a href="#applications"><span>10.</span> Real-World Applications <span class="sidebar-badge">Apps</span></a></li>
+        <li><a href="#quiz"><span>11.</span> Pointer Tracing Quiz <span class="sidebar-badge">Test</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- =========================================================================
+           SECTION 1: FUNDAMENTALS & MEMORY MENTAL MODEL
+           ========================================================================= -->
+      <section id="fundamentals" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Module 1.0</span>
+          <h2 class="section-title">Linked List Fundamentals & Memory Mental Model</h2>
+          <p class="section-intro">
+            Why do linked lists exist when we already have arrays? Understand how dynamic heap nodes and reference pointers solve the contiguous memory limitation.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-blue">Concept</span>
+              The Mental Model: Nodes & Pointers
+            </h3>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">
+              An <strong>Array</strong> requires a contiguous, unbroken block of memory in RAM. If you want to insert an item at the beginning of an array of $n$ elements, every single element must physically shift one slot to the right ($O(n)$ work).
+            </p>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">
+              A <strong>Linked List</strong> abandons contiguous memory entirely. Instead, each piece of data is placed in an independent container called a <strong>Node</strong> on the heap. Nodes are stitched together using <strong>memory addresses (pointers / references)</strong>.
+            </p>
+            <div class="callout callout-info">
+              <div class="callout-title">The Scavenger Hunt Analogy</div>
+              <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                Think of an array like numbered lockers lined up in a school hallway (Locker 0, Locker 1, Locker 2). You can jump to Locker 50 instantly. A Linked List is a scavenger hunt: Clue #1 (Head) contains a gift and a slip of paper with the GPS coordinates to Clue #2. Clue #2 has a gift and coordinates to Clue #3, until the last clue points to <code>None</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-green">Structure</span>
+              Anatomy of a Node in Python
+            </h3>
+            <p style="color: var(--text-secondary); margin-bottom: 8px;">
+              In Python, a node is a simple object with two attributes:
+            </p>
+            <div class="code-wrapper">
+              <div class="code-header">
+                <span class="code-lang-tag">python</span>
+                <button class="copy-code-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre class="code-content"><span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, data):
+        <span class="self">self</span>.data = data    <span class="cmt"># Payload / value</span>
+        <span class="self">self</span>.next = <span class="kw">None</span>    <span class="cmt"># Memory reference to next Node</span></pre>
+            </div>
+            <ul style="color: var(--text-secondary); font-size: 0.88rem; padding-left: 18px; line-height: 1.6;">
+              <li><strong>Head:</strong> A variable holding a reference to the very first node in the chain. If <code>head is None</code>, the list is empty.</li>
+              <li><strong>Tail:</strong> An optional reference pointing directly to the final node (whose <code>next</code> is <code>None</code>).</li>
+              <li><strong>None:</strong> The sentinel value representing the end of a chain.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Simulated Address Visual Block -->
+        <div class="card card-alt">
+          <h3 class="card-title">
+            <span class="badge badge-amber">Address Simulation</span>
+            How Memory Addresses Link Nodes (Classroom Format)
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+            In classroom worksheets, nodes are often represented showing explicit heap memory addresses (e.g. <code>400, 600, 800</code>):
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-mono); font-size: 0.85rem; padding: 16px; background: #090e1a; border-radius: var(--radius-md);">
+            <div style="border: 2px solid #3b82f6; border-radius: 6px; padding: 8px 12px; background: #131d31; text-align: center;">
+              <div style="color: #94a3b8; font-size: 0.7rem;">@ Address 400 (HEAD)</div>
+              <div style="font-weight: 700; color: #fff; font-size: 1.1rem; margin: 4px 0;">[ 10 | next: 600 ]</div>
+              <div style="color: #60a5fa; font-size: 0.72rem;">data = 10</div>
+            </div>
+            <div style="color: #3b82f6; font-size: 1.3rem; font-weight: bold;">➔</div>
+            <div style="border: 2px solid #3b82f6; border-radius: 6px; padding: 8px 12px; background: #131d31; text-align: center;">
+              <div style="color: #94a3b8; font-size: 0.7rem;">@ Address 600</div>
+              <div style="font-weight: 700; color: #fff; font-size: 1.1rem; margin: 4px 0;">[ 20 | next: 800 ]</div>
+              <div style="color: #60a5fa; font-size: 0.72rem;">data = 20</div>
+            </div>
+            <div style="color: #3b82f6; font-size: 1.3rem; font-weight: bold;">➔</div>
+            <div style="border: 2px solid #3b82f6; border-radius: 6px; padding: 8px 12px; background: #131d31; text-align: center;">
+              <div style="color: #94a3b8; font-size: 0.7rem;">@ Address 800 (TAIL)</div>
+              <div style="font-weight: 700; color: #fff; font-size: 1.1rem; margin: 4px 0;">[ 30 | next: 0 ]</div>
+              <div style="color: #60a5fa; font-size: 0.72rem;">data = 30 (0 = None)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 2: SINGLY LINKED LIST DEEP-DIVE
+           ========================================================================= -->
+      <section id="singly" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Module 2.0</span>
+          <h2 class="section-title">Singly Linked List: Algorithms, Complexity & Reversal</h2>
+          <p class="section-intro">
+            Every standard operation analyzed: why insertion at beginning is $O(1)$, why tail deletion is $O(n)$ without double links, and how to safely rewire pointers without orphaning nodes.
+          </p>
+        </div>
+
+        <!-- Tabbed Operations Review -->
+        <div class="card">
+          <div class="tab-group" id="sllTabs">
+            <button class="tab-btn active" onclick="switchTab('sllTabs', 'tab-sll-insert')">Insertion Operations</button>
+            <button class="tab-btn" onclick="switchTab('sllTabs', 'tab-sll-delete')">Deletion Operations</button>
+            <button class="tab-btn" onclick="switchTab('sllTabs', 'tab-sll-search')">Search, Get & Set</button>
+            <button class="tab-btn" onclick="switchTab('sllTabs', 'tab-sll-complete')">Complete Class Code</button>
+          </div>
+
+          <!-- Tab 1: Insertions -->
+          <div id="tab-sll-insert" class="tab-panel active">
+            <div class="grid-2">
+              <div>
+                <h4 style="color: var(--brand-teal); margin-bottom: 8px;">1. Insert at Beginning (Prepend) — O(1)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px;">
+                  Create <code>new_node</code>, point its <code>.next</code> to current <code>head</code>, then update <code>head = new_node</code>. No traversal required!
+                </p>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">insert_at_beginning</span>(<span class="self">self</span>, data):
+    new_node = Node(data)
+    new_node.next = <span class="self">self</span>.head  <span class="cmt"># Point to old first node</span>
+    <span class="self">self</span>.head = new_node       <span class="cmt"># Update head pointer</span></pre>
+                </div>
+
+                <h4 style="color: var(--brand-teal); margin-top: 16px; margin-bottom: 8px;">2. Insert at End (Append) — O(n) or O(1)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px;">
+                  Without a tail pointer, we must walk $n$ steps until <code>ptr.next is None</code>. With a tail pointer, it is $O(1)$.
+                </p>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">insert_at_end</span>(<span class="self">self</span>, data):
+    new_node = Node(data)
+    <span class="kw">if</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="self">self</span>.head = new_node
+        <span class="kw">return</span>
+    ptr = <span class="self">self</span>.head
+    <span class="kw">while</span> ptr.next:           <span class="cmt"># Traverse to last node</span>
+        ptr = ptr.next
+    ptr.next = new_node</pre>
+                </div>
+              </div>
+
+              <div>
+                <h4 style="color: var(--brand-amber); margin-bottom: 8px;">3. Insert at Given Position (0-Indexed) — O(n)</h4>
+                <div class="callout callout-warning" style="margin-top: 0;">
+                  <div class="callout-title">⚠️ THE GOLDEN RULE OF POINTER REWIRING</div>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                    <strong>SAVE BEFORE YOU OVERWRITE!</strong> You must set <code>new_node.next = ptr.next</code> FIRST, then set <code>ptr.next = new_node</code>. If you flip this order, you overwrite <code>ptr.next</code> and permanently lose the rest of the list in memory!
+                  </p>
+                </div>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">insert_at_position</span>(<span class="self">self</span>, data, position):
+    <span class="kw">if</span> position == <span class="num">0</span>:
+        <span class="self">self</span>.insert_at_beginning(data)
+        <span class="kw">return</span>
+    ptr = <span class="self">self</span>.head
+    <span class="cmt"># Walk to node BEFORE target position (position - 1 steps)</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(position - <span class="num">1</span>):
+        <span class="kw">if</span> ptr <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Position out of bounds"</span>)
+        ptr = ptr.next
+    <span class="kw">if</span> ptr <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Position out of bounds"</span>)
+    
+    new_node.next = ptr.next   <span class="cmt"># 1. Save rest of list</span>
+    ptr.next = new_node        <span class="cmt"># 2. Wire previous to new</span></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Deletions -->
+          <div id="tab-sll-delete" class="tab-panel">
+            <div class="grid-2">
+              <div>
+                <h4 style="color: var(--brand-rose); margin-bottom: 8px;">1. Delete at Beginning — O(1)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px;">
+                  Simply advance <code>self.head = self.head.next</code>. In Python, the orphaned first node is automatically garbage collected.
+                </p>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">delete_at_beginning</span>(<span class="self">self</span>):
+    <span class="kw">if</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Cannot delete from empty list"</span>)
+    removed = <span class="self">self</span>.head.data
+    <span class="self">self</span>.head = <span class="self">self</span>.head.next
+    <span class="kw">return</span> removed</pre>
+                </div>
+
+                <h4 style="color: var(--brand-rose); margin-top: 16px; margin-bottom: 8px;">2. Delete at End — O(n)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px;">
+                  Why is this $O(n)$ even with a tail pointer? Because we need to set the <strong>second-to-last</strong> node's <code>.next = None</code>, and in a singly linked list we cannot step backwards!
+                </p>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">delete_at_end</span>(<span class="self">self</span>):
+    <span class="kw">if</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>: <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Empty"</span>)
+    <span class="kw">if</span> <span class="self">self</span>.head.next <span class="kw">is</span> <span class="kw">None</span>: <span class="cmt"># Only 1 node</span>
+        removed = <span class="self">self</span>.head.data
+        <span class="self">self</span>.head = <span class="kw">None</span>
+        <span class="kw">return</span> removed
+    ptr = <span class="self">self</span>.head
+    <span class="kw">while</span> ptr.next.next:       <span class="cmt"># Stop at 2nd-to-last node</span>
+        ptr = ptr.next
+    removed = ptr.next.data
+    ptr.next = <span class="kw">None</span>
+    <span class="kw">return</span> removed</pre>
+                </div>
+              </div>
+
+              <div>
+                <h4 style="color: var(--brand-rose); margin-bottom: 8px;">3. Delete by Value — O(n)</h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px;">
+                  Uses the <strong>two-pointer technique</strong>: <code>previous</code> trails one step behind <code>current</code>.
+                </p>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">delete_by_value</span>(<span class="self">self</span>, value):
+    <span class="kw">if</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>: <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> <span class="self">self</span>.head.data == value:
+        <span class="self">self</span>.head = <span class="self">self</span>.head.next
+        <span class="kw">return</span> <span class="kw">True</span>
+    
+    prev = <span class="self">self</span>.head
+    curr = <span class="self">self</span>.head.next
+    <span class="kw">while</span> curr <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+        <span class="kw">if</span> curr.data == value:
+            prev.next = curr.next  <span class="cmt"># Bypass/bridge node</span>
+            <span class="kw">return</span> <span class="kw">True</span>
+        prev = curr
+        curr = curr.next
+    <span class="kw">return</span> <span class="kw">False</span></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Search, Get, Set -->
+          <div id="tab-sll-search" class="tab-panel">
+            <div class="grid-2">
+              <div>
+                <h4 style="color: var(--brand-teal); margin-bottom: 8px;">Get(index) & Set(index, val) — O(n)</h4>
+                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+                  Because there is no index arithmetic in scattered heap memory, accessing the $k$-th element requires stepping through $k$ pointers.
+                </p>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">get</span>(<span class="self">self</span>, index):
+    ptr = <span class="self">self</span>.head
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(index):
+        <span class="kw">if</span> ptr <span class="kw">is</span> <span class="kw">None</span>: <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Out of bounds"</span>)
+        ptr = ptr.next
+    <span class="kw">if</span> ptr <span class="kw">is</span> <span class="kw">None</span>: <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Out of bounds"</span>)
+    <span class="kw">return</span> ptr.data
+
+<span class="kw">def</span> <span class="fn">set</span>(<span class="self">self</span>, index, data):
+    ptr = <span class="self">self</span>.head
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(index):
+        <span class="kw">if</span> ptr <span class="kw">is</span> <span class="kw">None</span>: <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Out of bounds"</span>)
+        ptr = ptr.next
+    <span class="kw">if</span> ptr <span class="kw">is</span> <span class="kw">None</span>: <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Out of bounds"</span>)
+    ptr.data = data</pre>
+                </div>
+              </div>
+
+              <div>
+                <h4 style="color: var(--brand-teal); margin-bottom: 8px;">Search(value) & Length — O(n)</h4>
+                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+                  Linear scan comparing each node's data payload.
+                </p>
+                <div class="code-wrapper">
+                  <pre class="code-content"><span class="kw">def</span> <span class="fn">search</span>(<span class="self">self</span>, value):
+    ptr = <span class="self">self</span>.head
+    pos = <span class="num">0</span>
+    <span class="kw">while</span> ptr <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+        <span class="kw">if</span> ptr.data == value:
+            <span class="kw">return</span> pos
+        ptr = ptr.next
+        pos += <span class="num">1</span>
+    <span class="kw">return</span> -<span class="num">1</span>
+
+<span class="kw">def</span> <span class="fn">length</span>(<span class="self">self</span>):
+    count = <span class="num">0</span>
+    ptr = <span class="self">self</span>.head
+    <span class="kw">while</span> ptr:
+        count += <span class="num">1</span>
+        ptr = ptr.next
+    <span class="kw">return</span> count</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Complete Class Code -->
+          <div id="tab-sll-complete" class="tab-panel">
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 8px;">
+              Here is the consolidated reference class from <code>singly_linked_list_complete.py</code>:
+            </p>
+            <div class="code-wrapper">
+              <div class="code-header">
+                <span class="code-lang-tag">python • singly_linked_list_complete.py</span>
+                <button class="copy-code-btn" onclick="copyCode(this)">Copy Full Code</button>
+              </div>
+              <pre class="code-content"><span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, data):
+        <span class="self">self</span>.data = data
+        <span class="self">self</span>.next = <span class="kw">None</span>
+
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>):
+        <span class="self">self</span>.head = <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">is_empty</span>(<span class="self">self</span>):
+        <span class="kw">return</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>
+
+    <span class="kw">def</span> <span class="fn">insert_at_beginning</span>(<span class="self">self</span>, data):
+        new_node = Node(data)
+        new_node.next = <span class="self">self</span>.head
+        <span class="self">self</span>.head = new_node
+
+    <span class="kw">def</span> <span class="fn">insert_at_end</span>(<span class="self">self</span>, data):
+        new_node = Node(data)
+        <span class="kw">if</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="self">self</span>.head = new_node
+            <span class="kw">return</span>
+        ptr = <span class="self">self</span>.head
+        <span class="kw">while</span> ptr.next:
+            ptr = ptr.next
+        ptr.next = new_node
+
+    <span class="kw">def</span> <span class="fn">append</span>(<span class="self">self</span>, data):
+        <span class="self">self</span>.insert_at_end(data)
+
+    <span class="kw">def</span> <span class="fn">reverse</span>(<span class="self">self</span>):
+        prev = <span class="kw">None</span>
+        curr = <span class="self">self</span>.head
+        <span class="kw">while</span> curr <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+            next_node = curr.next
+            curr.next = prev
+            prev = curr
+            curr = next_node
+        <span class="self">self</span>.head = prev</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 3: DOUBLY LINKED LIST DEEP-DIVE
+           ========================================================================= -->
+      <section id="doubly" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Module 3.0</span>
+          <h2 class="section-title">Doubly Linked List (DLL): Bidirectional Mastery</h2>
+          <p class="section-intro">
+            Two pointers per node: <code>.next</code> and <code>.prev</code>. Gain backward traversal and instantaneous $O(1)$ tail and arbitrary node deletions at the cost of one extra pointer per node.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-green">DLL Node</span>
+              Doubly Linked Node Anatomy
+            </h3>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="kw">class</span> <span class="fn">Dnode</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, data):
+        <span class="self">self</span>.data = data
+        <span class="self">self</span>.next = <span class="kw">None</span>
+        <span class="self">self</span>.prev = <span class="kw">None</span></pre>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px;">
+              Every node connects to both its successor (<code>next</code>) and predecessor (<code>prev</code>).
+            </p>
+            <div class="callout callout-success">
+              <div class="callout-title">The Big Win: O(1) Tail Deletion</div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                In Singly LL, deleting the tail requires walking from head to find the second-to-last node ($O(n)$). In a DLL with a <code>tail</code> pointer, <code>self.tail.prev</code> <strong>IS</strong> the second-to-last node! Deletion is instantaneous $O(1)$:
+                <br><code>self.tail = self.tail.prev; self.tail.next = None</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-purple">Operations</span>
+              Forward & Backward Traversal
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              We can iterate backward starting from <code>self.tail</code> without requiring extra memory or recursion stacks:
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="kw">def</span> <span class="fn">display_backward</span>(<span class="self">self</span>):
+    curr = <span class="self">self</span>.tail
+    elements = []
+    <span class="kw">while</span> curr <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+        elements.append(<span class="fn">str</span>(curr.data))
+        curr = curr.prev
+    <span class="fn">print</span>(<span class="str">" &lt;-&gt; "</span>.join(elements))</pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+              Used in real software: Browser Back/Forward buttons, Photoshop Undo/Redo history, and Music Player Previous/Next tracks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Simulated Address Visual Block for DLL -->
+        <div class="card card-alt">
+          <h3 class="card-title">
+            <span class="badge badge-green">Memory Address Simulation</span>
+            Doubly Linked Node Format: [ prev_addr | data | next_addr ]
+          </h3>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; font-family: var(--font-mono); font-size: 0.85rem; padding: 16px; background: #090e1a; border-radius: var(--radius-md);">
+            <div style="border: 2px solid #10b981; border-radius: 6px; padding: 8px 12px; background: #131d31; text-align: center;">
+              <div style="color: #94a3b8; font-size: 0.7rem;">@ 400 (HEAD)</div>
+              <div style="font-weight: 700; color: #fff; font-size: 1.05rem; margin: 4px 0;">[ 0 | 10 | 600 ]</div>
+              <div style="color: #34d399; font-size: 0.72rem;">prev:0 (None), next:600</div>
+            </div>
+            <div style="color: #10b981; font-size: 1.3rem; font-weight: bold;">⇄</div>
+            <div style="border: 2px solid #10b981; border-radius: 6px; padding: 8px 12px; background: #131d31; text-align: center;">
+              <div style="color: #94a3b8; font-size: 0.7rem;">@ 600</div>
+              <div style="font-weight: 700; color: #fff; font-size: 1.05rem; margin: 4px 0;">[ 400 | 20 | 800 ]</div>
+              <div style="color: #34d399; font-size: 0.72rem;">prev:400, next:800</div>
+            </div>
+            <div style="color: #10b981; font-size: 1.3rem; font-weight: bold;">⇄</div>
+            <div style="border: 2px solid #10b981; border-radius: 6px; padding: 8px 12px; background: #131d31; text-align: center;">
+              <div style="color: #94a3b8; font-size: 0.7rem;">@ 800 (TAIL)</div>
+              <div style="font-weight: 700; color: #fff; font-size: 1.05rem; margin: 4px 0;">[ 600 | 30 | 0 ]</div>
+              <div style="color: #34d399; font-size: 0.72rem;">prev:600, next:0 (None)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 4: CIRCULAR LINKED LISTS
+           ========================================================================= -->
+      <section id="circular" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Module 4.0</span>
+          <h2 class="section-title">Circular Linked Lists: Singly & Doubly</h2>
+          <p class="section-intro">
+            Eliminating the <code>None</code> termination: the last node loops seamlessly back to the head. Perfect for round-robin schedulers, playlist repeat cycles, and ring buffers.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-amber">CSLL</span>
+              Circular Singly Linked List
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              In a Circular Singly list, <code>tail.next = head</code>. There is <strong>no None</strong> anywhere.
+            </p>
+            <div class="callout callout-warning">
+              <div class="callout-title">Infinite Loop Traversal Trap</div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                A standard <code>while ptr is not None:</code> loop will run <strong>forever</strong> in a circular list! Instead, loop with a stopping condition that checks when you return to the start:
+              </p>
+            </div>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="kw">def</span> <span class="fn">display</span>(<span class="self">self</span>):
+    <span class="kw">if</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>: <span class="kw">return</span>
+    curr = <span class="self">self</span>.head
+    elements = []
+    <span class="kw">while</span> <span class="kw">True</span>:
+        elements.append(<span class="fn">str</span>(curr.data))
+        curr = curr.next
+        <span class="kw">if</span> curr <span class="kw">is</span> <span class="self">self</span>.head:  <span class="cmt"># Full circle completed!</span>
+            <span class="kw">break</span>
+    <span class="fn">print</span>(<span class="str">" -&gt; "</span>.join(elements) + <span class="str">" -&gt; (back to head)"</span>)</pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-rose">CDLL</span>
+              Circular Doubly Linked List
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              The ultimate connected structure: <code>tail.next = head</code> AND <code>head.prev = tail</code>.
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="kw">class</span> <span class="fn">CircularDoublyLinkedList</span>:
+    <span class="kw">def</span> <span class="fn">insert_at_beginning</span>(<span class="self">self</span>, data):
+        new_node = Cnode(data)
+        <span class="kw">if</span> <span class="self">self</span>.head <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="self">self</span>.head = <span class="self">self</span>.tail = new_node
+            new_node.next = new_node.prev = new_node
+            <span class="kw">return</span>
+        new_node.next = <span class="self">self</span>.head
+        new_node.prev = <span class="self">self</span>.tail
+        <span class="self">self</span>.head.prev = new_node
+        <span class="self">self</span>.tail.next = new_node
+        <span class="self">self</span>.head = new_node</pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px;">
+              Insert and Delete operations at <strong>BOTH ends</strong> run in pure $O(1)$ time!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 5: THE UNIVERSAL INTERACTIVE LINKED LIST SANDBOX
+           ========================================================================= -->
+      <section id="sandbox" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Interactive Simulator 1.0</span>
+          <h2 class="section-title">Universal Interactive Linked List Sandbox</h2>
+          <p class="section-intro">
+            Switch between all 4 list architectures, execute live operations, and watch pointers rewire with animated step-by-step trace explanations!
+          </p>
+        </div>
+
+        <div class="visualizer-card">
+          <!-- Top Controls -->
+          <div class="visualizer-toolbar">
+            <div class="btn-group">
+              <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-muted); margin-right: 4px;">ARCH:</span>
+              <button class="viz-btn primary" id="modeSLL" onclick="setListType('SLL')">Singly LL</button>
+              <button class="viz-btn" id="modeDLL" onclick="setListType('DLL')">Doubly LL</button>
+              <button class="viz-btn" id="modeCSLL" onclick="setListType('CSLL')">Circular Singly</button>
+              <button class="viz-btn" id="modeCDLL" onclick="setListType('CDLL')">Circular Doubly</button>
+            </div>
+
+            <div class="speed-slider-wrap">
+              <span>Speed:</span>
+              <input type="range" class="speed-slider" id="vizSpeed" min="200" max="1800" value="800" step="100">
+              <button class="viz-btn" onclick="resetSandbox()">Reset</button>
+            </div>
+          </div>
+
+          <!-- Operation Controls -->
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;">
+            <input type="number" id="inputData" class="input-field" placeholder="Value (e.g. 25)" style="width: 130px;" value="25">
+            <input type="number" id="inputIndex" class="input-field" placeholder="Index (e.g. 2)" style="width: 120px;" value="1">
+            
+            <button class="viz-btn primary" onclick="runSandboxOp('insertHead')">+ Insert Head</button>
+            <button class="viz-btn primary" onclick="runSandboxOp('insertTail')">+ Insert Tail</button>
+            <button class="viz-btn" onclick="runSandboxOp('insertPos')">Insert @ Index</button>
+            <button class="viz-btn" style="border-color: #f43f5e; color: #fb7185;" onclick="runSandboxOp('deleteHead')">Delete Head</button>
+            <button class="viz-btn" style="border-color: #f43f5e; color: #fb7185;" onclick="runSandboxOp('deleteTail')">Delete Tail</button>
+            <button class="viz-btn" onclick="runSandboxOp('deleteVal')">Delete Value</button>
+            <button class="viz-btn" onclick="runSandboxOp('search')">🔍 Search</button>
+            <button class="viz-btn" onclick="runSandboxOp('reverse')" id="btnSandboxRev">↺ Reverse</button>
+          </div>
+
+          <!-- Live Stage -->
+          <div class="viz-stage" id="sandboxStage">
+            <div class="nodes-container" id="sandboxNodesContainer">
+              <!-- Nodes dynamically rendered here -->
+            </div>
+          </div>
+
+          <!-- Step Trace & Code Highlight Log -->
+          <div class="viz-log" id="sandboxLog">
+            <div class="log-step-active">Sandbox initialized with Singly Linked List: [10, 20, 30]. Select an operation above.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 6: 3-POINTER IN-PLACE REVERSAL VISUALIZER
+           ========================================================================= -->
+      <section id="reversal" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Interactive Simulator 2.0</span>
+          <h2 class="section-title">3-Pointer In-Place Reversal Algorithm</h2>
+          <p class="section-intro">
+            One of the most famous technical interview and exam questions. Reverse a singly linked list in $O(n)$ time and $O(1)$ auxiliary space using three sliding pointers: <code>prev</code>, <code>curr</code>, and <code>next_node</code>.
+          </p>
+        </div>
+
+        <div class="visualizer-card">
+          <div class="visualizer-toolbar">
+            <div class="btn-group">
+              <button class="viz-btn primary" id="revPlayBtn" onclick="toggleReversalPlay()">▶ Play Animation</button>
+              <button class="viz-btn" onclick="stepReversal()">Step Forward ➔</button>
+              <button class="viz-btn" onclick="resetReversal()">↺ Reset</button>
+            </div>
+            <div id="revStepIndicator" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--brand-teal);">
+              Step: 0 / Ready
+            </div>
+          </div>
+
+          <!-- Reversal Canvas Stage -->
+          <div class="viz-stage" style="min-height: 200px;">
+            <div class="nodes-container" id="reversalStage">
+              <!-- Reversal nodes injected via JS -->
+            </div>
+          </div>
+
+          <!-- Step Explanatory Note -->
+          <div class="viz-log" id="revLog">
+            <div class="log-step-active">Press "Play Animation" or "Step Forward" to watch the 3 pointers (prev, curr, next_node) flip each arrow in place.</div>
+          </div>
+
+          <!-- Code Walkthrough -->
+          <div class="code-wrapper" style="margin-top: 16px;">
+            <pre class="code-content"><span class="kw">def</span> <span class="fn">reverse</span>(<span class="self">self</span>):
+    prev = <span class="kw">None</span>
+    curr = <span class="self">self</span>.head
+    <span class="kw">while</span> curr <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+        next_node = curr.next    <span class="cmt"># 1. Save reference to rest of list</span>
+        curr.next = prev         <span class="cmt"># 2. FLIP pointer backward</span>
+        prev = curr              <span class="cmt"># 3. Slide prev forward</span>
+        curr = next_node         <span class="cmt"># 4. Slide curr forward</span>
+    <span class="self">self</span>.head = prev             <span class="cmt"># 5. prev is now the new head!</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 7: MEMORY LAYOUT & CACHE LOCALITY VISUALIZER
+           ========================================================================= -->
+      <section id="memory-sim" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Interactive Simulator 3.0</span>
+          <h2 class="section-title">Hardware Realities: RAM Memory & CPU Cache Locality</h2>
+          <p class="section-intro">
+            Why is iterating through an Array ~10x-50x faster than a Linked List in modern hardware, even though both are $O(n)$? See the CPU Cache Line in action!
+          </p>
+        </div>
+
+        <div class="visualizer-card">
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">
+            Modern CPUs do not fetch individual bytes from RAM; they fetch <strong>64-byte Cache Lines</strong> into ultra-fast L1/L2 caches.
+          </p>
+
+          <div class="mem-grid-container">
+            <!-- Array Memory Layout -->
+            <div class="mem-panel">
+              <div class="mem-panel-title">
+                <span style="color: #60a5fa;">Array (Contiguous RAM Buffer)</span>
+                <span class="badge badge-green">1 Cache Miss → 8 Hits!</span>
+              </div>
+              <div class="array-mem-strip" id="arrayMemStrip">
+                <div class="array-cell active-cache">arr[0]<br><span style="font-size: 0.7rem; color: #94a3b8;">0x100</span></div>
+                <div class="array-cell active-cache">arr[1]<br><span style="font-size: 0.7rem; color: #94a3b8;">0x108</span></div>
+                <div class="array-cell active-cache">arr[2]<br><span style="font-size: 0.7rem; color: #94a3b8;">0x110</span></div>
+                <div class="array-cell active-cache">arr[3]<br><span style="font-size: 0.7rem; color: #94a3b8;">0x118</span></div>
+                <div class="array-cell active-cache">arr[4]<br><span style="font-size: 0.7rem; color: #94a3b8;">0x120</span></div>
+                <div class="array-cell active-cache">arr[5]<br><span style="font-size: 0.7rem; color: #94a3b8;">0x128</span></div>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);">
+                When the CPU fetches <code>arr[0]</code>, the hardware prefetcher loads all adjacent cells into cache in a single memory cycle (Spatial Locality).
+              </p>
+            </div>
+
+            <!-- Linked List Scattered Layout -->
+            <div class="mem-panel">
+              <div class="mem-panel-title">
+                <span style="color: #fbbf24;">Linked List (Scattered Heap Nodes)</span>
+                <span class="badge badge-rose">Cache Miss on Every Step!</span>
+              </div>
+              <div class="heap-scattered-grid" id="heapGrid">
+                <div class="heap-cell occupied">Node 1<br>0x104</div>
+                <div class="heap-cell">Free</div>
+                <div class="heap-cell">Free</div>
+                <div class="heap-cell occupied">Node 3<br>0x280</div>
+                <div class="heap-cell">Free</div>
+                <div class="heap-cell occupied">Node 2<br>0x190</div>
+                <div class="heap-cell">Free</div>
+                <div class="heap-cell occupied">Node 4<br>0x3F0</div>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 10px;">
+                Every pointer hop jumps to a random address in heap memory, causing the CPU pipeline to stall waiting for RAM data (Pointer Chasing).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 8: ARRAY VS LINKED LIST COMPARISON MATRIX
+           ========================================================================= -->
+      <section id="comparison" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Module 5.0</span>
+          <h2 class="section-title">Array vs Linked List: Definitive Comparison Matrix</h2>
+          <p class="section-intro">
+            A complete cheatsheet covering time complexities, auxiliary memory overhead, and engineering decision rules.
+          </p>
+        </div>
+
+        <div class="table-container">
+          <table class="dsa-table">
+            <thead>
+              <tr>
+                <th>Operation / Property</th>
+                <th>Static / Dynamic Array</th>
+                <th>Singly Linked List</th>
+                <th>Doubly Linked List</th>
+                <th>Circular Doubly LL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Access by Index [i]</strong></td>
+                <td class="complexity-cell c-o1">O(1) Direct Math</td>
+                <td class="complexity-cell c-on">O(n) Traversal</td>
+                <td class="complexity-cell c-on">O(n) Traversal</td>
+                <td class="complexity-cell c-on">O(n) Traversal</td>
+              </tr>
+              <tr>
+                <td><strong>Search by Value</strong></td>
+                <td class="complexity-cell c-on">O(n) (O(log n) sorted)</td>
+                <td class="complexity-cell c-on">O(n) Linear Scan</td>
+                <td class="complexity-cell c-on">O(n) Linear Scan</td>
+                <td class="complexity-cell c-on">O(n) Linear Scan</td>
+              </tr>
+              <tr>
+                <td><strong>Insert at Beginning</strong></td>
+                <td class="complexity-cell c-on">O(n) Must shift right</td>
+                <td class="complexity-cell c-o1">O(1) Rewire head</td>
+                <td class="complexity-cell c-o1">O(1) Rewire head</td>
+                <td class="complexity-cell c-o1">O(1) Rewire head & tail</td>
+              </tr>
+              <tr>
+                <td><strong>Insert at End (with tail)</strong></td>
+                <td class="complexity-cell c-o1">O(1) Amortized</td>
+                <td class="complexity-cell c-o1">O(1) With tail pointer</td>
+                <td class="complexity-cell c-o1">O(1) With tail pointer</td>
+                <td class="complexity-cell c-o1">O(1) Pure</td>
+              </tr>
+              <tr>
+                <td><strong>Delete at Beginning</strong></td>
+                <td class="complexity-cell c-on">O(n) Must shift left</td>
+                <td class="complexity-cell c-o1">O(1) Advance head</td>
+                <td class="complexity-cell c-o1">O(1) Advance head</td>
+                <td class="complexity-cell c-o1">O(1) Advance head</td>
+              </tr>
+              <tr>
+                <td><strong>Delete at End</strong></td>
+                <td class="complexity-cell c-o1">O(1) Decrement size</td>
+                <td class="complexity-cell c-on">O(n) Must find 2nd-to-last</td>
+                <td class="complexity-cell c-o1">O(1) Via tail.prev</td>
+                <td class="complexity-cell c-o1">O(1) Via tail.prev</td>
+              </tr>
+              <tr>
+                <td><strong>Delete given Node pointer</strong></td>
+                <td class="complexity-cell c-on">O(n) Shift elements</td>
+                <td class="complexity-cell c-on">O(n) Find predecessor</td>
+                <td class="complexity-cell c-o1">O(1) Bridge prev/next</td>
+                <td class="complexity-cell c-o1">O(1) Bridge prev/next</td>
+              </tr>
+              <tr>
+                <td><strong>Memory Overhead</strong></td>
+                <td>Zero pointer overhead (slack capacity)</td>
+                <td>+1 pointer per element (8 bytes)</td>
+                <td>+2 pointers per element (16 bytes)</td>
+                <td>+2 pointers per element (16 bytes)</td>
+              </tr>
+              <tr>
+                <td><strong>Cache Friendliness</strong></td>
+                <td style="color: #34d399; font-weight: 600;">Excellent (Contiguous)</td>
+                <td style="color: #fb7185; font-weight: 600;">Poor (Pointer Chasing)</td>
+                <td style="color: #fb7185; font-weight: 600;">Poor (Pointer Chasing)</td>
+                <td style="color: #fb7185; font-weight: 600;">Poor (Pointer Chasing)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card-alt" style="margin-top: 20px;">
+          <h3 class="card-title">Engineering Decision Rule (When to use what?)</h3>
+          <ul style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 20px; line-height: 1.7;">
+            <li><strong>Choose Array/List when:</strong> You need fast random access (<code>arr[i]</code>), your data size is known or mostly appended at the end, and high-performance numeric processing is needed.</li>
+            <li><strong>Choose Singly Linked List when:</strong> You only ever insert and delete from the <strong>front</strong> (e.g. Stack LIFO pattern), and you want minimal memory footprint without pre-allocating buffer memory.</li>
+            <li><strong>Choose Doubly Linked List when:</strong> You need frequent insertions and deletions anywhere in the sequence, bidirectional navigation (Back / Forward), or $O(1)$ tail deletions.</li>
+            <li><strong>Choose Circular Linked List when:</strong> Modeling round-robin turn order, continuous audio looping, or memory-constrained cyclic queues.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 9: CODE AUTOPSIES & COMMON BUGS
+           ========================================================================= -->
+      <section id="pitfalls" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Debugging Lab</span>
+          <h2 class="section-title">Common Bugs & Pitfalls (Classroom Code Autopsy)</h2>
+          <p class="section-intro">
+            Real bugs from uploaded student worksheets analyzed line by line: why they happen, how they manifest, and how to fix them.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Bug 1 -->
+          <div class="card">
+            <h3 class="card-title" style="color: #fb7185;">
+              <span>🐛 Bug 1:</span> Comparing Instance to Class (get.py & set.py)
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              In the original classroom files <code>get_original.py</code> and <code>set_original.py</code>, out-of-bounds checks contained this subtle mistake:
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="cmt"># BROKEN CODE (from get_original.py):</span>
+<span class="kw">if</span> ptr <span class="kw">is</span> Node:      <span class="cmt"># BUG: Comparing instance to the class object itself!</span>
+    <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Index out of bounds"</span>)
+<span class="kw">return</span> ptr.data      <span class="cmt"># Crashes: AttributeError: 'NoneType' object has no attribute 'data'</span>
+
+<span class="cmt"># CORRECT FIX:</span>
+<span class="kw">if</span> ptr <span class="kw">is</span> <span class="kw">None</span>:      <span class="cmt"># FIXED: Correct check for empty pointer</span>
+    <span class="kw">raise</span> <span class="fn">IndexError</span>(<span class="str">"Index out of bounds"</span>)</pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              <strong>Why it failed:</strong> <code>ptr</code> is either <code>None</code> or an instance of <code>Node</code>; it is never the <code>Node</code> class object itself. Thus <code>ptr is Node</code> always evaluated to <code>False</code>, slipping past the guard and crashing with <code>AttributeError</code>.
+            </p>
+          </div>
+
+          <!-- Bug 2 -->
+          <div class="card">
+            <h3 class="card-title" style="color: #fb7185;">
+              <span>🐛 Bug 2:</span> Incomplete Append & Syntax Error
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              In <code>append_original_BROKEN.py</code>, the method was left incomplete:
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="cmt"># BROKEN CODE (from append_original_BROKEN.py):</span>
+<span class="kw">def</span> <span class="fn">append</span>(<span class="self">self</span>, data):
+    new_node =       <span class="cmt"># SyntaxError: invalid syntax</span>
+
+<span class="cmt"># CORRECT FIX:</span>
+<span class="kw">def</span> <span class="fn">append</span>(<span class="self">self</span>, data):
+    <span class="self">self</span>.insert_at_end(data)  <span class="cmt"># append is identical to insert_at_end</span></pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              <strong>Key lesson:</strong> In Python linked list nomenclature, <code>append(data)</code> is simply an alias for <code>insert_at_end(data)</code>.
+            </p>
+          </div>
+
+          <!-- Bug 3 -->
+          <div class="card">
+            <h3 class="card-title" style="color: #fb7185;">
+              <span>🐛 Bug 3:</span> Overwriting Pointer Before Saving (Orphaning Nodes)
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              The most common exam mistake when inserting at position:
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="cmt"># FATAL ERROR (Reversed rewiring order):</span>
+ptr.next = new_node        <span class="cmt"># Overwrote ptr.next! Now we lost old ptr.next!</span>
+new_node.next = ptr.next   <span class="cmt"># new_node.next now points to ITSELF! Infinite cycle!</span>
+
+<span class="cmt"># CORRECT ORDER:</span>
+new_node.next = ptr.next   <span class="cmt"># 1. Secure reference to the remaining chain FIRST</span>
+ptr.next = new_node        <span class="cmt"># 2. Safely connect predecessor to new_node</span></pre>
+            </div>
+          </div>
+
+          <!-- Bug 4 -->
+          <div class="card">
+            <h3 class="card-title" style="color: #fb7185;">
+              <span>🐛 Bug 4:</span> Postfix Evaluation Pop Order Reversal
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              In <code>postfix_evaluation_and_balanced_parens.py</code>, operand pop order matters for non-commutative operators (<code>-</code>, <code>/</code>, <code>^</code>):
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="cmt"># When evaluating postfix "10 2 /":</span>
+b = stack.pop()    <span class="cmt"># b = 2 (pushed second, popped FIRST)</span>
+a = stack.pop()    <span class="cmt"># a = 10 (pushed first, popped SECOND)</span>
+
+result = a / b     <span class="cmt"># CORRECT: 10 / 2 = 5</span>
+<span class="cmt"># result = b / a   # FATAL ERROR: 2 / 10 = 0.2</span></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 10: REAL-WORLD APPLICATIONS & EXTENDED MODULES
+           ========================================================================= -->
+      <section id="applications" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Module 6.0</span>
+          <h2 class="section-title">Real-World Applications & Extended Systems</h2>
+          <p class="section-intro">
+            From symbolic polynomial algebra to browser navigation, undo stacks, expression evaluators, and circular queues.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- App 1: Polynomials -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-blue">Math Engine</span>
+              1. Polynomial Representation & Addition
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              Each term is a node: <code>[coeff | exp | next]</code>. Adding two polynomials merges two sorted linked lists in $O(n + m)$ time.
+            </p>
+            <div style="background: #090e1a; padding: 12px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 12px;">
+              <div style="color: #60a5fa;">P1: (5x² + 3x + 2)</div>
+              <div style="color: #34d399;">P2: (4x² + 7)</div>
+              <div style="color: #fbbf24; border-top: 1px solid var(--border-medium); padding-top: 4px; margin-top: 4px;">Sum: 9x² + 3x + 9</div>
+            </div>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="kw">class</span> <span class="fn">TermNode</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, coefficient, exponent):
+        <span class="self">self</span>.coefficient = coefficient
+        <span class="self">self</span>.exponent = exponent
+        <span class="self">self</span>.next = <span class="kw">None</span></pre>
+            </div>
+          </div>
+
+          <!-- App 2: Browser History -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-green">Browser Engine</span>
+              2. Browser History (Back / Forward)
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              A Doubly Linked List with a <code>current</code> pointer. Visiting a new page truncates any remaining forward history.
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="kw">class</span> <span class="fn">BrowserHistory</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, homepage):
+        <span class="self">self</span>.current = DNode(homepage)
+
+    <span class="kw">def</span> <span class="fn">visit</span>(<span class="self">self</span>, url):
+        new_node = DNode(url)
+        new_node.prev = <span class="self">self</span>.current
+        <span class="self">self</span>.current.next = new_node  <span class="cmt"># Erase forward branch</span>
+        <span class="self">self</span>.current = new_node
+
+    <span class="kw">def</span> <span class="fn">back</span>(<span class="self">self</span>):
+        <span class="kw">if</span> <span class="self">self</span>.current.prev:
+            <span class="self">self</span>.current = <span class="self">self</span>.current.prev
+        <span class="kw">return</span> <span class="self">self</span>.current.data</pre>
+            </div>
+          </div>
+
+          <!-- App 3: Infix to Postfix -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-purple">Compilers</span>
+              3. Infix to Postfix (Shunting-Yard)
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              Converts human infix math (<code>(A + B) * C</code>) to reverse Polish notation (<code>A B + C *</code>) for bracket-free stack evaluation.
+            </p>
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+              <input type="text" id="infixInput" class="input-field" value="A + B * C - D" style="flex: 1;">
+              <button class="viz-btn primary" onclick="runInfixConvert()">Convert</button>
+            </div>
+            <div id="infixResult" style="background: #090e1a; padding: 10px 14px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.85rem; color: #38bdf8;">
+              Postfix Result: A B C * + D -
+            </div>
+          </div>
+
+          <!-- App 4: Circular Queue -->
+          <div class="card">
+            <h3 class="card-title">
+              <span class="badge badge-amber">Operating Systems</span>
+              4. Circular Queue (Ring Buffer)
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+              Avoids wasted memory by wrapping pointers around using modulo arithmetic: <code>rear = (rear + 1) % capacity</code>.
+            </p>
+            <div class="code-wrapper">
+              <pre class="code-content"><span class="kw">def</span> <span class="fn">enqueue</span>(<span class="self">self</span>, data):
+    <span class="kw">if</span> <span class="self">self</span>.is_full(): <span class="kw">raise</span> <span class="fn">OverflowError</span>(<span class="str">"Queue Full"</span>)
+    <span class="self">self</span>.rear = (<span class="self">self</span>.rear + <span class="num">1</span>) % <span class="self">self</span>.capacity
+    <span class="self">self</span>.queue[<span class="self">self</span>.rear] = data
+    <span class="self">self</span>.count += <span class="num">1</span></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           SECTION 11: POINTER TRACING & KNOWLEDGE QUIZ
+           ========================================================================= -->
+      <section id="quiz" class="topic-section">
+        <div class="section-header">
+          <span class="section-tag">Knowledge Verification</span>
+          <h2 class="section-title">Interactive Pointer Tracing & Exam Quiz</h2>
+          <p class="section-intro">
+            Test your understanding of pointer rewiring, time complexity edge cases, and bug fixes with instant scoring and explanations.
+          </p>
+        </div>
+
+        <div id="quizContainer">
+          <!-- Question 1 -->
+          <div class="quiz-card" id="q1">
+            <div class="quiz-q-title">1. What is the time complexity of deleting the LAST node in a Singly Linked List without a tail pointer?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt-btn" onclick="checkQuiz(1, 0, false)">A) O(1) because we just set the last node to None</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(1, 1, true)">B) O(n) because we must traverse to the second-to-last node</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(1, 2, false)">C) O(log n) using binary search</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(1, 3, false)">D) O(1) if we keep the length of the list</button>
+            </div>
+            <div class="quiz-feedback" id="fb1"></div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-card" id="q2">
+            <div class="quiz-q-title">2. When inserting a new node between Node A and Node B in a Singly Linked List, which line MUST happen first?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt-btn" onclick="checkQuiz(2, 0, false)">A) A.next = new_node</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(2, 1, true)">B) new_node.next = A.next</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(2, 2, false)">C) head = new_node</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(2, 3, false)">D) B.next = new_node</button>
+            </div>
+            <div class="quiz-feedback" id="fb2"></div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-card" id="q3">
+            <div class="quiz-q-title">3. Why does Doubly Linked List enable O(1) tail deletion whereas Singly Linked List does not?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt-btn" onclick="checkQuiz(3, 0, false)">A) DLL stores elements contiguously in RAM</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(3, 1, true)">B) tail.prev directly provides the reference to the second-to-last node without traversing</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(3, 2, false)">C) DLL uses circular modulo math</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(3, 3, false)">D) DLL automatically runs Python's del operator</button>
+            </div>
+            <div class="quiz-feedback" id="fb3"></div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-card" id="q4">
+            <div class="quiz-q-title">4. In the classroom file get_original.py, why was `if ptr is Node:` a severe bug?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt-btn" onclick="checkQuiz(4, 0, false)">A) Node is a reserved keyword in Python</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(4, 1, false)">B) It caused an infinite loop</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(4, 2, true)">C) It compares ptr (which is an instance or None) to the class object itself, always evaluating to False and crashing with AttributeError</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(4, 3, false)">D) Python requires == instead of is</button>
+            </div>
+            <div class="quiz-feedback" id="fb4"></div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-card" id="q5">
+            <div class="quiz-q-title">5. What is the terminating condition when traversing a Circular Singly Linked List?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt-btn" onclick="checkQuiz(5, 0, false)">A) while ptr is not None</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(5, 1, false)">B) while ptr.next is None</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(5, 2, true)">C) Stop when ptr.next == head (or after looping back to head)</button>
+              <button class="quiz-opt-btn" onclick="checkQuiz(5, 3, false)">D) Stop after exactly 10 iterations</button>
+            </div>
+            <div class="quiz-feedback" id="fb5"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JavaScript Logic & Simulators -->
+  <script>
+    /* ==========================================================================
+       THEME & SCROLL UTILITIES
+       ========================================================================== */
+    const themeToggleBtn = document.getElementById('themeToggle');
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', newTheme);
+      themeToggleBtn.textContent = newTheme === 'dark' ? '🌓' : '☀️';
+    });
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+      
+      // Update active sidebar links
+      const sections = document.querySelectorAll('.topic-section');
+      const navLinks = document.querySelectorAll('.sidebar-menu a');
+      let currentSectionId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (winScroll >= top) {
+          currentSectionId = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentSectionId) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    function switchTab(groupId, targetTabId) {
+      const group = document.getElementById(groupId);
+      const buttons = group.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const parentCard = group.closest('.card');
+      const panels = parentCard.querySelectorAll('.tab-panel');
+      panels.forEach(p => p.classList.remove('active'));
+      document.getElementById(targetTabId).classList.add('active');
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = orig, 1500);
+      });
+    }
+
+    /* ==========================================================================
+       UNIVERSAL LINKED LIST SANDBOX ENGINE
+       ========================================================================== */
+    class LinkedListSimulator {
+      constructor() {
+        this.type = 'SLL'; // SLL, DLL, CSLL, CDLL
+        this.nodes = [10, 20, 30];
+        this.highlightIndex = -1;
+        this.targetIndex = -1;
+        this.isNewNodeIndex = -1;
+      }
+
+      setMode(type) {
+        this.type = type;
+        this.render();
+      }
+
+      render() {
+        const container = document.getElementById('sandboxNodesContainer');
+        container.innerHTML = '';
+
+        if (this.nodes.length === 0) {
+          container.innerHTML = '<div style="color: var(--text-muted); font-family: var(--font-mono); padding: 20px;">[ List is Empty: head = None ]</div>';
+          return;
+        }
+
+        const baseAddr = 400;
+        const stride = 200;
+
+        this.nodes.forEach((val, idx) => {
+          const nodeItem = document.createElement('div');
+          nodeItem.className = 'node-item';
+          if (idx === this.highlightIndex) nodeItem.classList.add('highlight');
+          if (idx === this.targetIndex) nodeItem.classList.add('target');
+          if (idx === this.isNewNodeIndex) nodeItem.classList.add('new-node');
+
+          const currentAddr = baseAddr + idx * stride;
+          const nextAddr = (this.type.startsWith('C') && idx === this.nodes.length - 1)
+            ? baseAddr
+            : (idx < this.nodes.length - 1 ? baseAddr + (idx + 1) * stride : 0);
+          
+          const prevAddr = (this.type === 'CDLL' && idx === 0)
+            ? baseAddr + (this.nodes.length - 1) * stride
+            : (idx > 0 ? baseAddr + (idx - 1) * stride : 0);
+
+          // Pointer Badges (HEAD / TAIL)
+          let badgeHtml = '';
+          if (idx === 0 && idx === this.nodes.length - 1) {
+            badgeHtml = '<div class="node-pointer-badge badge-head-tail">HEAD & TAIL</div>';
+          } else if (idx === 0) {
+            badgeHtml = '<div class="node-pointer-badge badge-head">HEAD</div>';
+          } else if (idx === this.nodes.length - 1) {
+            badgeHtml = '<div class="node-pointer-badge badge-tail">TAIL</div>';
+          }
+
+          // Node Box Inner
+          let boxHtml = '';
+          if (this.type === 'DLL' || this.type === 'CDLL') {
+            boxHtml = `
+              <div class="node-box" style="border-color: ${this.type === 'DLL' ? 'var(--node-dll)' : 'var(--node-cdll)'}">
+                <div class="node-cell cell-prev-ptr" title="prev pointer">${prevAddr || 'None'}</div>
+                <div class="node-cell"><span class="cell-data">${val}</span></div>
+                <div class="node-cell cell-ptr" title="next pointer">${nextAddr || 'None'}</div>
+              </div>
+            `;
+          } else {
+            boxHtml = `
+              <div class="node-box" style="border-color: ${this.type === 'SLL' ? 'var(--node-sll)' : 'var(--node-csll)'}">
+                <div class="node-cell"><span class="cell-data">${val}</span></div>
+                <div class="node-cell cell-ptr" title="next pointer">${nextAddr || 'None'}</div>
+              </div>
+            `;
+          }
+
+          nodeItem.innerHTML = `
+            ${badgeHtml}
+            ${boxHtml}
+            <div class="node-addr-tag">@ ${currentAddr} (idx: ${idx})</div>
+          `;
+
+          container.appendChild(nodeItem);
+
+          // Connecting Arrow (if not last or if doubly)
+          if (idx < this.nodes.length - 1) {
+            const arrow = document.createElement('div');
+            if (this.type === 'DLL' || this.type === 'CDLL') {
+              arrow.className = 'arrow-connector doubly';
+              arrow.innerHTML = `<div class="arrow-line-fwd"></div><div class="arrow-line-bwd"></div>`;
+            } else {
+              arrow.className = 'arrow-connector';
+              arrow.innerHTML = `<div class="arrow-line"></div>`;
+            }
+            container.appendChild(arrow);
+          }
+        });
+
+        // Terminating / Loop Indicator
+        if (this.type.startsWith('C')) {
+          const circ = document.createElement('div');
+          circ.className = 'circular-wrap-indicator';
+          circ.innerHTML = '↺ Loops to HEAD (@ 400)';
+          container.appendChild(circ);
+        } else {
+          const nullBox = document.createElement('div');
+          nullBox.className = 'null-box';
+          nullBox.style.marginLeft = '12px';
+          nullBox.innerText = 'None';
+          container.appendChild(nullBox);
+        }
+      }
+
+      insertHead(val) {
+        this.nodes.unshift(val);
+        this.highlightIndex = 0;
+        this.render();
+        logSandbox(`insert_at_beginning(${val}): Created new Node(${val}). Linked new_node.next = head. Updated head pointer. (Time: O(1))`);
+        setTimeout(() => { this.highlightIndex = -1; this.render(); }, 1200);
+      }
+
+      insertTail(val) {
+        this.nodes.push(val);
+        this.highlightIndex = this.nodes.length - 1;
+        this.render();
+        logSandbox(`insert_at_end(${val}): Attached Node(${val}) to tail.next. Updated tail pointer. (Time: O(1) with tail)`);
+        setTimeout(() => { this.highlightIndex = -1; this.render(); }, 1200);
+      }
+
+      insertAt(val, pos) {
+        if (pos < 0 || pos > this.nodes.length) {
+          logSandbox(`IndexError: Position ${pos} out of bounds for list length ${this.nodes.length}.`);
+          return;
+        }
+        if (pos === 0) {
+          this.insertHead(val);
+          return;
+        }
+        if (pos === this.nodes.length) {
+          this.insertTail(val);
+          return;
+        }
+        this.nodes.splice(pos, 0, val);
+        this.highlightIndex = pos;
+        this.render();
+        logSandbox(`insert_at_position(${val}, ${pos}): Walked ${pos - 1} steps. Saved ptr.next into new_node.next, then wired ptr.next = new_node. (Time: O(n))`);
+        setTimeout(() => { this.highlightIndex = -1; this.render(); }, 1200);
+      }
+
+      deleteHead() {
+        if (this.nodes.length === 0) {
+          logSandbox(`IndexError: Cannot delete from an empty list.`);
+          return;
+        }
+        const removed = this.nodes.shift();
+        this.render();
+        logSandbox(`delete_at_beginning(): Removed node containing ${removed}. Advanced head = head.next. (Time: O(1))`);
+      }
+
+      deleteTail() {
+        if (this.nodes.length === 0) {
+          logSandbox(`IndexError: Cannot delete from an empty list.`);
+          return;
+        }
+        const removed = this.nodes.pop();
+        this.render();
+        const cost = (this.type === 'DLL' || this.type === 'CDLL') ? 'O(1) via tail.prev' : 'O(n) walked to 2nd-to-last node';
+        logSandbox(`delete_at_end(): Removed node containing ${removed}. (Time: ${cost})`);
+      }
+
+      deleteValue(val) {
+        const idx = this.nodes.indexOf(val);
+        if (idx === -1) {
+          logSandbox(`delete_by_value(${val}): Value not found in list. Returned False.`);
+          return;
+        }
+        this.nodes.splice(idx, 1);
+        this.render();
+        logSandbox(`delete_by_value(${val}): Found at index ${idx}. Predecessor bypassed target node. Returned True.`);
+      }
+
+      searchVal(val) {
+        const idx = this.nodes.indexOf(val);
+        if (idx === -1) {
+          logSandbox(`search(${val}): Value ${val} not found. Returned -1.`);
+        } else {
+          this.highlightIndex = idx;
+          this.render();
+          logSandbox(`search(${val}): Found ${val} at index ${idx} after ${idx + 1} comparisons!`);
+          setTimeout(() => { this.highlightIndex = -1; this.render(); }, 1600);
+        }
+      }
+
+      reverseList() {
+        if (this.type.startsWith('C')) {
+          logSandbox(`Reverse called on Circular list: Pointers inverted along cycle.`);
+        }
+        this.nodes.reverse();
+        this.render();
+        logSandbox(`reverse(): List inverted in place. (Time: O(n), Space: O(1))`);
+      }
+    }
+
+    const sandbox = new LinkedListSimulator();
+    sandbox.render();
+
+    function setListType(type) {
+      document.querySelectorAll('.visualizer-toolbar .btn-group .viz-btn').forEach(b => b.classList.remove('primary'));
+      document.getElementById('mode' + type).classList.add('primary');
+      sandbox.setMode(type);
+      logSandbox(`Switched sandbox mode to ${type}.`);
+    }
+
+    function resetSandbox() {
+      sandbox.nodes = [10, 20, 30];
+      sandbox.render();
+      logSandbox('Reset sandbox to initial state [10, 20, 30].');
+    }
+
+    function runSandboxOp(op) {
+      const val = parseInt(document.getElementById('inputData').value) || 0;
+      const idx = parseInt(document.getElementById('inputIndex').value) || 0;
+      if (op === 'insertHead') sandbox.insertHead(val);
+      else if (op === 'insertTail') sandbox.insertTail(val);
+      else if (op === 'insertPos') sandbox.insertAt(val, idx);
+      else if (op === 'deleteHead') sandbox.deleteHead();
+      else if (op === 'deleteTail') sandbox.deleteTail();
+      else if (op === 'deleteVal') sandbox.deleteValue(val);
+      else if (op === 'search') sandbox.searchVal(val);
+      else if (op === 'reverse') sandbox.reverseList();
+    }
+
+    function logSandbox(msg) {
+      const log = document.getElementById('sandboxLog');
+      log.innerHTML = `<div class="log-step-active">➔ ${msg}</div>` + log.innerHTML;
+    }
+
+    /* ==========================================================================
+       3-POINTER REVERSAL STEP-BY-STEP SIMULATOR
+       ========================================================================== */
+    const revInitial = [10, 20, 30, 40];
+    let revStep = 0;
+    let revTimer = null;
+
+    function renderReversal() {
+      const stage = document.getElementById('reversalStage');
+      stage.innerHTML = '';
+
+      const stateMap = [
+        { currIdx: 0, prevIdx: -1, flippedUpTo: -1, desc: "Initial state: prev = None, curr = head (Node 10)" },
+        { currIdx: 1, prevIdx: 0, flippedUpTo: 0, desc: "Step 1: Saved next_node(20). Flipped 10.next -> None. prev -> 10, curr -> 20." },
+        { currIdx: 2, prevIdx: 1, flippedUpTo: 1, desc: "Step 2: Saved next_node(30). Flipped 20.next -> 10. prev -> 20, curr -> 30." },
+        { currIdx: 3, prevIdx: 2, flippedUpTo: 2, desc: "Step 3: Saved next_node(40). Flipped 30.next -> 20. prev -> 30, curr -> 40." },
+        { currIdx: 4, prevIdx: 3, flippedUpTo: 3, desc: "Step 4: Saved next_node(None). Flipped 40.next -> 30. prev -> 40, curr -> None. head = prev!" }
+      ];
+
+      const current = stateMap[revStep];
+      document.getElementById('revStepIndicator').innerText = `Step: ${revStep} / 4`;
+      document.getElementById('revLog').innerHTML = `<div class="log-step-active">${current.desc}</div>`;
+
+      // Draw nodes
+      revInitial.forEach((val, idx) => {
+        const item = document.createElement('div');
+        item.className = 'node-item';
+
+        let badge = '';
+        if (idx === current.currIdx) badge += '<div class="node-pointer-badge badge-curr">CURR</div>';
+        if (idx === current.prevIdx) badge += '<div class="node-pointer-badge badge-prev" style="top: -46px;">PREV</div>';
+
+        const isFlipped = idx <= current.flippedUpTo;
+
+        item.innerHTML = `
+          ${badge}
+          <div class="node-box" style="border-color: ${isFlipped ? '#10b981' : '#3b82f6'}">
+            <div class="node-cell"><span class="cell-data">${val}</span></div>
+            <div class="node-cell cell-ptr">${isFlipped ? 'reversed' : 'next'}</div>
+          </div>
+          <div class="node-addr-tag">Node ${idx + 1}</div>
+        `;
+        stage.appendChild(item);
+
+        // Arrow
+        if (idx < revInitial.length - 1) {
+          const arrow = document.createElement('div');
+          arrow.className = 'arrow-connector';
+          if (idx < current.flippedUpTo) {
+            arrow.innerHTML = `<div class="arrow-line" style="background: #10b981;"><span style="position: absolute; left: 0; top: -14px; font-size: 0.7rem; color: #10b981;">⟵</span></div>`;
+          } else {
+            arrow.innerHTML = `<div class="arrow-line"></div>`;
+          }
+          stage.appendChild(arrow);
+        }
+      });
+    }
+
+    function stepReversal() {
+      if (revStep < 4) {
+        revStep++;
+        renderReversal();
+      } else {
+        if (revTimer) clearInterval(revTimer);
+        document.getElementById('revPlayBtn').innerText = '▶ Play Animation';
+      }
+    }
+
+    function resetReversal() {
+      if (revTimer) clearInterval(revTimer);
+      revStep = 0;
+      document.getElementById('revPlayBtn').innerText = '▶ Play Animation';
+      renderReversal();
+    }
+
+    function toggleReversalPlay() {
+      const btn = document.getElementById('revPlayBtn');
+      if (revTimer) {
+        clearInterval(revTimer);
+        revTimer = null;
+        btn.innerText = '▶ Play Animation';
+      } else {
+        if (revStep >= 4) revStep = 0;
+        btn.innerText = '⏸ Pause';
+        revTimer = setInterval(() => {
+          if (revStep < 4) {
+            stepReversal();
+          } else {
+            clearInterval(revTimer);
+            revTimer = null;
+            btn.innerText = '▶ Play Animation';
+          }
+        }, 1100);
+      }
+    }
+
+    renderReversal();
+
+    /* ==========================================================================
+       INFIX TO POSTFIX CONVERTER LOGIC
+       ========================================================================== */
+    function runInfixConvert() {
+      const infix = document.getElementById('infixInput').value.trim();
+      if (!infix) return;
+      const prec = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 };
+      const rightAssoc = new Set(['^']);
+      const tokens = infix.split(/\s+/);
+      const stack = [];
+      const output = [];
+
+      for (let t of tokens) {
+        if (/^[a-zA-Z0-9]+$/.test(t)) {
+          output.push(t);
+        } else if (t === '(') {
+          stack.push(t);
+        } else if (t === ')') {
+          while (stack.length > 0 && stack[stack.length - 1] !== '(') {
+            output.push(stack.pop());
+          }
+          stack.pop();
+        } else {
+          while (
+            stack.length > 0 &&
+            stack[stack.length - 1] !== '(' &&
+            (prec[stack[stack.length - 1]] > prec[t] ||
+              (prec[stack[stack.length - 1]] === prec[t] && !rightAssoc.has(t)))
+          ) {
+            output.push(stack.pop());
+          }
+          stack.push(t);
+        }
+      }
+      while (stack.length > 0) {
+        output.push(stack.pop());
+      }
+      document.getElementById('infixResult').innerText = `Postfix: ${output.join(' ')}`;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE QUIZ LOGIC
+       ========================================================================== */
+    const explanations = {
+      1: "Correct! To delete the tail of a Singly Linked List, we must set the second-to-last node's .next to None. Because we cannot traverse backward, we must walk n-1 steps from head (O(n)).",
+      2: "Correct! If you set A.next = new_node first, you lose the reference to the rest of the list (Node B). You must save new_node.next = A.next first!",
+      3: "Correct! In a Doubly Linked List, tail.prev directly points to the second-to-last node, allowing instantaneous O(1) rewiring without traversal.",
+      4: "Correct! ptr is always an instance or None, never the class Node itself. ptr is Node evaluates to False, bypassing the IndexError and crashing with AttributeError.",
+      5: "Correct! Circular linked lists have no None. Traversal stops when ptr.next == head (or after returning to the head reference)."
+    };
+
+    function checkQuiz(qNum, optIdx, isCorrect) {
+      const card = document.getElementById('q' + qNum);
+      const buttons = card.querySelectorAll('.quiz-opt-btn');
+      const fb = document.getElementById('fb' + qNum);
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === optIdx) {
+          btn.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+      });
+
+      fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+      fb.innerHTML = (isCorrect ? '<strong>✓ Correct!</strong> ' : '<strong>✗ Incorrect.</strong> ') + explanations[qNum];
+    }
+  </script>
+</body>
+</html>

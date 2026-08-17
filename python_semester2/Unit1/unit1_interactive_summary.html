@@ -1,0 +1,3270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1: Introduction to DSA, Complexity Analysis & Recursion | Interactive Master Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Fira Code', monospace;
+      
+      /* Dark Theme (Default) */
+      --bg-base: #0a0f1d;
+      --bg-surface: #111827;
+      --bg-card: #162032;
+      --bg-card-hover: #1e2c45;
+      --bg-code: #0b1120;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --border-focus: #38bdf8;
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --text-inverse: #0b0f19;
+      
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --rose: #f87171;
+      --rose-bg: rgba(248, 113, 113, 0.12);
+      --indigo: #818cf8;
+      --indigo-bg: rgba(129, 140, 248, 0.12);
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 12px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.5);
+      
+      --sidebar-width: 280px;
+      --header-height: 64px;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-card-hover: #e2e8f0;
+      --bg-code: #0f172a;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-focus: #0284c7;
+      
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+      
+      --cyan: #0284c7;
+      --cyan-bg: rgba(2, 132, 199, 0.1);
+      --emerald: #059669;
+      --emerald-bg: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.1);
+      --rose: #dc2626;
+      --rose-bg: rgba(220, 38, 38, 0.1);
+      --indigo: #4f46e5;
+      --indigo-bg: rgba(79, 70, 229, 0.1);
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sidebar Navigation */
+    #sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .sidebar-logo-badge {
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .sidebar-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-category {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 12px 12px 6px 12px;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item a:hover {
+      background-color: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item a.active {
+      background-color: var(--cyan-bg);
+      color: var(--cyan);
+      font-weight: 600;
+      border-left: 3px solid var(--cyan);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* Main Container */
+    #main-content {
+      flex: 1;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 32px 48px 100px 48px;
+      width: calc(100% - var(--sidebar-width));
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 900px;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Content Section */
+    .content-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .section-num {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* Card Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .content-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .content-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-header-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .badge-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo); }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Code Blocks */
+    .code-container {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin: 16px 0;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .code-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .code-lang {
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    code {
+      font-family: var(--font-mono);
+    }
+
+    .token-kw { color: #f472b6; font-weight: 600; }
+    .token-fn { color: #38bdf8; }
+    .token-num { color: #fbbf24; }
+    .token-str { color: #34d399; }
+    .token-comment { color: #64748b; font-style: italic; }
+    .token-op { color: #94a3b8; }
+    .token-cost { color: #a78bfa; font-weight: 600; }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      margin: 20px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-card);
+      padding: 12px 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-card-hover);
+    }
+
+    .table-badge {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Math & Formula Boxes */
+    .math-callout {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--cyan);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 18px 22px;
+      margin: 18px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .math-formula {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--cyan);
+      background: var(--bg-code);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin: 8px 0;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Visualizer Container & UI */
+    .visualizer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin: 28px 0;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .visualizer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .vis-title-group h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vis-title-group p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .controls-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-focus);
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--text-inverse);
+      border-color: var(--cyan);
+    }
+
+    .btn-primary:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .btn-danger:hover {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .input-group select, .input-group input[type="number"], .input-group input[type="text"] {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .input-group select:focus, .input-group input:focus {
+      border-color: var(--cyan);
+    }
+
+    input[type="range"] {
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* Big-O Graph Canvas */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    #bigoCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* Master Theorem Solver UI */
+    .mt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .mt-grid { grid-template-columns: 1fr; }
+      #sidebar { display: none; }
+      #main-content { width: 100%; padding: 20px; }
+    }
+
+    .mt-input-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .mt-output-panel {
+      background: var(--bg-code);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mt-preset-row {
+      margin-bottom: 16px;
+    }
+
+    .mt-param-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mt-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mt-field input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+    }
+
+    .mt-result-badge {
+      font-size: 1.4rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      padding: 12px;
+      background: var(--cyan-bg);
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .mt-step-box {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .mt-step-box ol {
+      margin-left: 20px;
+      margin-top: 8px;
+    }
+
+    .mt-step-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Recursion Visualizer */
+    .rec-visualizer-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .rec-visualizer-grid { grid-template-columns: 1fr; }
+    }
+
+    .stack-panel {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 380px;
+    }
+
+    .stack-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stack-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+      border-bottom: 3px solid var(--border-strong);
+      padding-bottom: 8px;
+      min-height: 280px;
+      justify-content: flex-start;
+    }
+
+    .stack-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      animation: slideInStack 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stack-frame.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+
+    .stack-frame.popping {
+      opacity: 0.5;
+      border-color: var(--rose);
+      background: var(--rose-bg);
+    }
+
+    @keyframes slideInStack {
+      from { transform: translateY(-10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .tree-panel {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #recTreeSvg {
+      width: 100%;
+      height: 340px;
+    }
+
+    .rec-log-box {
+      margin-top: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Loop Step Counter UI */
+    .loop-sim-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .loop-sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .snippet-select-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .snippet-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .snippet-btn.active {
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .interactive-code-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .code-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .code-line.active-line {
+      background: rgba(56, 189, 248, 0.15);
+      border-left: 3px solid var(--cyan);
+    }
+
+    .line-count-tag {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .loop-math-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .step-counter-display {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      margin: 8px 0;
+    }
+
+    /* Quiz Widget */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin: 28px 0;
+    }
+
+    .quiz-q-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .quiz-q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-option {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-option:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .quiz-option.correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .quiz-option.wrong {
+      background: var(--rose-bg);
+      border-color: var(--rose);
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .quiz-explanation {
+      background: var(--bg-card);
+      border-left: 3px solid var(--cyan);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    /* Comparison Sandbox */
+    .sandbox-result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .sandbox-result-grid { grid-template-columns: 1fr; }
+    }
+
+    .sandbox-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .sandbox-card.winner {
+      border-color: var(--emerald);
+      background: rgba(52, 211, 153, 0.05);
+    }
+
+    .sandbox-stat {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin: 8px 0;
+    }
+
+    /* Breadcrumbs & Tooltips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .tooltip {
+      position: absolute;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      pointer-events: none;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Sidebar -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <a href="#overview" class="sidebar-brand">
+        <span class="sidebar-logo-badge">UNIT 1</span>
+        <div>
+          <div class="sidebar-title">DSA Foundations</div>
+          <div class="sidebar-subtitle">Semester 2 Curriculum</div>
+        </div>
+      </a>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li class="nav-category">Core Curriculum</li>
+      <li class="nav-item"><a href="#intro" class="active"><span>1. Intro to DSA & ADTs</span></a></li>
+      <li class="nav-item"><a href="#asymptotics"><span>2. Asymptotic Notations</span></a></li>
+      <li class="nav-item"><a href="#seven-functions"><span>3. The 7 Complexity Classes</span></a></li>
+      <li class="nav-item"><a href="#loop-calculations"><span>4. Code & Loop Step Counting</span></a></li>
+      <li class="nav-item"><a href="#master-theorem"><span>5. Master Theorem & Recurrences</span></a></li>
+      <li class="nav-item"><a href="#recursion-mechanics"><span>6. Recursion & Call Stack</span></a></li>
+      <li class="nav-item"><a href="#empirical-analysis"><span>7. Empirical Performance Analysis</span></a></li>
+      
+      <li class="nav-category">Interactive Simulators</li>
+      <li class="nav-item"><a href="#sim-growth-curves"><span>📈 Growth Curves Plotter</span><span class="nav-badge badge-cyan">Live</span></a></li>
+      <li class="nav-item"><a href="#sim-master-solver"><span>🧮 Master Theorem Solver</span><span class="nav-badge badge-emerald">Live</span></a></li>
+      <li class="nav-item"><a href="#sim-recursion-tree"><span>🌲 Recursion & Stack Visualizer</span><span class="nav-badge badge-amber">Live</span></a></li>
+      <li class="nav-item"><a href="#sim-loop-analyzer"><span>⚡ Loop Step Counter</span><span class="nav-badge badge-indigo">Live</span></a></li>
+      <li class="nav-item"><a href="#sim-search-sandbox"><span>🔍 Search Complexity Sandbox</span><span class="nav-badge badge-rose">Live</span></a></li>
+      
+      <li class="nav-category">Assessment & Cheatsheet</li>
+      <li class="nav-item"><a href="#knowledge-quiz"><span>📝 Knowledge Check Quiz</span></a></li>
+      <li class="nav-item"><a href="#cheatsheet"><span>📚 Master Cheatsheet Matrix</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+        <span id="themeIcon">☀️</span> <span id="themeText">Light Mode</span>
+      </button>
+      <span style="font-size: 0.72rem; color: var(--text-muted);">v2.0 • Python 3</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-banner" id="overview">
+      <div class="hero-tag">Semester 2 • Unit 1 Comprehensive Summary</div>
+      <h1 class="hero-title">Foundations of DSA, Complexity Analysis & Master Theorem</h1>
+      <p class="hero-desc">
+        A deep, interactive exploration into asymptotic bounds ($O, \Omega, \Theta, o, \omega$), the 7 core complexity functions, line-by-line step counting, divide-and-conquer recurrence relations via the Master Theorem, and recursive call stack execution mechanics.
+      </p>
+
+      <div class="hero-stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Python Source Files Analyzed</div>
+          <div class="stat-val" style="color: var(--cyan);">9 Modules</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Complexity Classes</div>
+          <div class="stat-val" style="color: var(--emerald);">7 Functions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Interactive Simulators</div>
+          <div class="stat-val" style="color: var(--amber);">5 Tools</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Master Theorem Cases</div>
+          <div class="stat-val" style="color: var(--indigo);">3 Master Cases</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Intro to DSA -->
+    <section class="content-section" id="intro">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2 class="section-title">Introduction to Data Structures & Algorithms</h2>
+      </div>
+      <p class="section-desc">
+        Synthesized directly from <code class="tag">intro_to_dsa.py</code>. Understanding why the choice of data structure dictates algorithmic efficiency more than code micro-optimizations.
+      </p>
+
+      <div class="card-grid">
+        <div class="content-card">
+          <span class="card-header-badge badge-cyan">Concept Definition</span>
+          <h3 class="card-title">What is a Data Structure?</h3>
+          <div class="card-body">
+            A specialized format for organizing, processing, retrieving, and storing data in memory.
+            <ul style="margin-left: 18px; margin-top: 8px;">
+              <li><strong>Contiguous Memory:</strong> Arrays, Strings (instant random access $O(1)$).</li>
+              <li><strong>Node-based Pointers:</strong> Linked Lists, Trees, Graphs (dynamic sizing, pointer overhead).</li>
+              <li><strong>Associative / Hash:</strong> Dictionaries, Hash Sets (amortized $O(1)$ key lookup).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-emerald">Concept Definition</span>
+          <h3 class="card-title">What is an Algorithm?</h3>
+          <div class="card-body">
+            A finite, unambiguous sequence of computational steps that transforms an input into a desired output.
+            <ul style="margin-left: 18px; margin-top: 8px;">
+              <li><strong>Correctness:</strong> Produces the mathematically valid answer for all legal inputs.</li>
+              <li><strong>Efficiency:</strong> Minimizes time (CPU cycles) and space (RAM).</li>
+              <li><strong>Scalability:</strong> Gracefully handles input sizes from $N=10$ to $N=10^9$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-amber">Architectural Principle</span>
+          <h3 class="card-title">Abstract Data Types (ADTs)</h3>
+          <div class="card-body">
+            An <strong>ADT</strong> defines <em>what</em> operations are supported and their mathematical contracts (e.g., Stack: <code>push</code>, <code>pop</code>; Queue: <code>enqueue</code>, <code>dequeue</code>), while the <strong>Data Structure</strong> is the concrete implementation (e.g., Dynamic Array vs Singly Linked List).
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Study: The Membership Test from intro_to_dsa.py -->
+      <div class="content-card" style="margin-top: 20px;">
+        <span class="card-header-badge badge-indigo">Case Study from intro_to_dsa.py</span>
+        <h3 class="card-title">The Fundamental Question: "Does collection contain Target X?"</h3>
+        <p class="card-body" style="margin-bottom: 14px;">
+          The exact same logical question yields drastically different asymptotic performance depending solely on the underlying container:
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Structure</th>
+                <th>Algorithm Technique</th>
+                <th>Time Complexity</th>
+                <th>Space (Auxiliary)</th>
+                <th>Intuition & Trade-off</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Unsorted List</strong></td>
+                <td>Linear Scan</td>
+                <td><span class="table-badge badge-rose">O(n)</span></td>
+                <td>O(1)</td>
+                <td>Must check elements sequentially from start to finish. Slowest.</td>
+              </tr>
+              <tr>
+                <td><strong>Sorted List</strong></td>
+                <td>Binary Search</td>
+                <td><span class="table-badge badge-amber">O(log n)</span></td>
+                <td>O(1)</td>
+                <td>Halves search space each step. Fast, but requires $O(n \log n)$ pre-sort.</td>
+              </tr>
+              <tr>
+                <td><strong>Hash Set (dict/set)</strong></td>
+                <td>Direct Hash Lookup</td>
+                <td><span class="table-badge badge-emerald">O(1) avg</span></td>
+                <td>O(n) build</td>
+                <td>Hashes value to index directly into bucket. Instant retrieval.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-container">
+          <div class="code-header">
+            <span class="code-lang">Python • intro_to_dsa.py Snippets</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code><span class="token-comment"># 1. Unsorted List Scan: O(n)</span>
+<span class="token-kw">def</span> <span class="token-fn">contains_using_list</span>(data_list, target):
+    <span class="token-kw">for</span> item <span class="token-kw">in</span> data_list:             <span class="token-comment"># Up to n iterations</span>
+        <span class="token-kw">if</span> item == target:
+            <span class="token-kw">return</span> <span class="token-kw">True</span>
+    <span class="token-kw">return</span> <span class="token-kw">False</span>
+
+<span class="token-comment"># 2. Hash Set Lookup: O(1) Average</span>
+<span class="token-kw">def</span> <span class="token-fn">contains_using_set</span>(data_set, target):
+    <span class="token-kw">return</span> target <span class="token-kw">in</span> data_set          <span class="token-comment"># Direct hash computation</span>
+
+<span class="token-comment"># 3. Sorted List Binary Search: O(log n)</span>
+<span class="token-kw">def</span> <span class="token-fn">contains_using_binary_search</span>(sorted_list, target):
+    low, high = <span class="token-num">0</span>, len(sorted_list) - <span class="token-num">1</span>
+    <span class="token-kw">while</span> low &lt;= high:
+        mid = (low + high) // <span class="token-num">2</span>
+        <span class="token-kw">if</span> sorted_list[mid] == target:
+            <span class="token-kw">return</span> <span class="token-kw">True</span>
+        <span class="token-kw">elif</span> sorted_list[mid] &lt; target:
+            low = mid + <span class="token-num">1</span>
+        <span class="token-kw">else</span>:
+            high = mid - <span class="token-num">1</span>
+    <span class="token-kw">return</span> <span class="token-kw">False</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Asymptotic Notations -->
+    <section class="content-section" id="asymptotics">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2 class="section-title">Asymptotic Notations: Big-O, Big-Omega & Big-Theta</h2>
+      </div>
+      <p class="section-desc">
+        Synthesized from <code class="tag">asymptotic_notations.py</code> and <code class="tag">performance_analysis.py</code>. Formally characterizing how computational runtime scales as $n \to \infty$.
+      </p>
+
+      <div class="card-grid">
+        <div class="content-card">
+          <span class="card-header-badge badge-rose">Upper Bound</span>
+          <h3 class="card-title">Big-O Notation: $\mathcal{O}(g(n))$</h3>
+          <div class="card-body">
+            <strong>Formal Math Definition:</strong>
+            <div class="math-formula">f(n) \le c \cdot g(n) \quad \forall n \ge n_0</div>
+            <strong>Plain English:</strong> "The algorithm's growth rate is <em>at most</em> $g(n)$." It establishes a worst-case ceiling that runtime will never exceed as $n$ gets large.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-emerald">Lower Bound</span>
+          <h3 class="card-title">Big-Omega Notation: $\Omega(g(n))$</h3>
+          <div class="card-body">
+            <strong>Formal Math Definition:</strong>
+            <div class="math-formula">f(n) \ge c \cdot g(n) \quad \forall n \ge n_0</div>
+            <strong>Plain English:</strong> "The algorithm's growth rate is <em>at least</em> $g(n)$." It establishes the best-case floor that the algorithm can possibly achieve.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-cyan">Tight Bound</span>
+          <h3 class="card-title">Big-Theta Notation: $\Theta(g(n))$</h3>
+          <div class="card-body">
+            <strong>Formal Math Definition:</strong>
+            <div class="math-formula">c_1 g(n) \le f(n) \le c_2 g(n) \quad \forall n \ge n_0</div>
+            <strong>Plain English:</strong> "The algorithm grows <em>at exactly</em> the rate of $g(n)$." Applies iff the function is simultaneously $\mathcal{O}(g(n))$ and $\Omega(g(n))$.
+          </div>
+        </div>
+      </div>
+
+      <!-- Strict Notations -->
+      <div class="card-grid" style="margin-top: 20px;">
+        <div class="content-card">
+          <span class="card-header-badge badge-amber">Strict Upper Bound</span>
+          <h3 class="card-title">Little-o Notation: $o(g(n))$</h3>
+          <div class="card-body">
+            <strong>Limit Definition:</strong>
+            <div class="math-formula">\lim_{n \to \infty} \frac{f(n)}{g(n)} = 0</div>
+            $f(n)$ grows <em>strictly slower</em> than $g(n)$. Example: $2n \in o(n^2)$, but $2n \notin o(n)$.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-indigo">Strict Lower Bound</span>
+          <h3 class="card-title">Little-omega Notation: $\omega(g(n))$</h3>
+          <div class="card-body">
+            <strong>Limit Definition:</strong>
+            <div class="math-formula">\lim_{n \to \infty} \frac{f(n)}{g(n)} = \infty</div>
+            $f(n)$ grows <em>strictly faster</em> than $g(n)$. Example: $n^2 \in \omega(n)$, but $n \notin \omega(n)$.
+          </div>
+        </div>
+      </div>
+
+      <!-- Critical Distinction: Best vs Worst vs Theta -->
+      <div class="math-callout">
+        <h4 style="font-weight: 700; color: var(--cyan); margin-bottom: 6px;">💡 Critical Insight: When can you use $\Theta$?</h4>
+        <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
+          <strong>Linear Search Example:</strong> If target is at index 0, best case is $1$ comparison ($\Omega(1)$). If target is absent, worst case is $n$ comparisons ($\mathcal{O}(n)$). Because best case $\ne$ worst case asymptotically, Linear Search <em>does not have a single general $\Theta$ bound</em>.
+          <br><br>
+          <strong>Array Traversal Example:</strong> Summing an array of size $n$ visits all elements unconditionally. Best case is $n$, worst case is $n$. Therefore, full traversal is strictly $\Theta(n)$.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: The 7 Complexity Functions -->
+    <section class="content-section" id="seven-functions">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2 class="section-title">The 7 Fundamental Complexity Classes</h2>
+      </div>
+      <p class="section-desc">
+        Synthesized from <code class="tag">seven_functions.py</code>. Ranked from fastest to slowest as $n$ scales toward infinity.
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Class Name</th>
+              <th>Big-O</th>
+              <th>Real Python Example</th>
+              <th>$N=10$</th>
+              <th>$N=100$</th>
+              <th>$N=1,000$</th>
+              <th>$N=1,000,000$</th>
+              <th>Intuition & Scaling Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Constant</strong></td>
+              <td><span class="table-badge badge-emerald">O(1)</span></td>
+              <td><code>arr[0]</code>, hash lookup</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>Flawless instant response regardless of database scale.</td>
+            </tr>
+            <tr>
+              <td><strong>Logarithmic</strong></td>
+              <td><span class="table-badge badge-emerald">O(log n)</span></td>
+              <td>Binary Search, BST lookup</td>
+              <td>3.32</td>
+              <td>6.64</td>
+              <td>9.97</td>
+              <td>19.93</td>
+              <td>Sub-millisecond. Doubling $N$ only adds 1 single step.</td>
+            </tr>
+            <tr>
+              <td><strong>Linear</strong></td>
+              <td><span class="table-badge badge-cyan">O(n)</span></td>
+              <td>Linear search, single loop sum</td>
+              <td>10</td>
+              <td>100</td>
+              <td>1,000</td>
+              <td>1,000,000</td>
+              <td>Excellent. Work scales in 1:1 direct proportion to input.</td>
+            </tr>
+            <tr>
+              <td><strong>Linearithmic</strong></td>
+              <td><span class="table-badge badge-cyan">O(n log n)</span></td>
+              <td>Merge Sort, Heap Sort</td>
+              <td>33</td>
+              <td>664</td>
+              <td>9,965</td>
+              <td>1.99 &times; 10<sup>7</sup></td>
+              <td>The golden standard for general comparison-based sorting.</td>
+            </tr>
+            <tr>
+              <td><strong>Quadratic</strong></td>
+              <td><span class="table-badge badge-amber">O(n^2)</span></td>
+              <td>Bubble Sort, nested loops</td>
+              <td>100</td>
+              <td>10,000</td>
+              <td>10<sup>6</sup></td>
+              <td>10<sup>12</sup> (1 Trillion)</td>
+              <td>Acceptable up to $N \approx 5,000$. Fails on massive datasets.</td>
+            </tr>
+            <tr>
+              <td><strong>Cubic</strong></td>
+              <td><span class="table-badge badge-amber">O(n^3)</span></td>
+              <td>Naive Matrix Mult (3 nested loops)</td>
+              <td>1,000</td>
+              <td>10<sup>6</sup></td>
+              <td>10<sup>9</sup></td>
+              <td>10<sup>18</sup></td>
+              <td>Very heavy. Requires Strassen or GPU parallelism for large $N$.</td>
+            </tr>
+            <tr>
+              <td><strong>Exponential</strong></td>
+              <td><span class="table-badge badge-rose">O(2^n)</span></td>
+              <td>Naive Recursive Fibonacci</td>
+              <td>1,024</td>
+              <td>1.26 &times; 10<sup>30</sup></td>
+              <td>10<sup>301</sup></td>
+              <td>&infin; (Heat Death)</td>
+              <td>Intractable! $N=50$ takes decades. Requires Dynamic Programming.</td>
+            </tr>
+            <tr>
+              <td><strong>Factorial</strong></td>
+              <td><span class="table-badge badge-rose">O(n!)</span></td>
+              <td>Permutations, Brute TSP</td>
+              <td>3.6 &times; 10<sup>6</sup></td>
+              <td>9.3 &times; 10<sup>157</sup></td>
+              <td>&infin;</td>
+              <td>&infin;</td>
+              <td>Catastrophic explosive growth. Impractical beyond $N=12$.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPONENT 1: Dynamic Big-O Growth Curves Plotter -->
+    <section class="visualizer-card" id="sim-growth-curves">
+      <div class="visualizer-header">
+        <div class="vis-title-group">
+          <h3>📈 Interactive Big-O Growth Curves Simulator</h3>
+          <p>Visualize operation growth in real time. Adjust $N$, toggle complexity functions, and compare simulated execution runtimes at 3.0 GHz clock speed.</p>
+        </div>
+        <div class="controls-toolbar">
+          <div class="input-group">
+            <label for="nSlider">Input Size $N$:</label>
+            <input type="range" id="nSlider" min="1" max="100" value="25" oninput="updateBigOChart()">
+            <span id="nValDisplay" style="font-family: var(--font-mono); font-weight: 700; color: var(--cyan); width: 40px;">25</span>
+          </div>
+          <div class="input-group">
+            <label for="scaleSelect">Scale:</label>
+            <select id="scaleSelect" onchange="updateBigOChart()">
+              <option value="log">Logarithmic Y-Axis</option>
+              <option value="linear">Linear Y-Axis</option>
+            </select>
+          </div>
+          <button class="btn" onclick="resetBigOSim()">Reset</button>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="bigoCanvas"></canvas>
+      </div>
+
+      <div class="chart-legend" id="chartLegend">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Real Time Comparison Cards for Selected N -->
+      <div style="margin-top: 20px;">
+        <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px;">Calculated Operations & Modern CPU Execution Time at $N = <span id="nSubDisplay">25</span>$ (assuming $3 \times 10^9$ ops/sec)</h4>
+        <div class="card-grid" id="cpuPerfGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Code & Loop Complexity Calculation -->
+    <section class="content-section" id="loop-calculations">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2 class="section-title">Complexity Calculation: Loop Step-Counting Rules</h2>
+      </div>
+      <p class="section-desc">
+        Synthesized from <code class="tag">complexity_calculation_examples.py</code> and <code class="tag">similar_loop.py</code>. Master the art of counting line executions: <code class="tag">#1</code>, <code class="tag">#n</code>, <code class="tag">#n+1</code>.
+      </p>
+
+      <div class="card-grid">
+        <div class="content-card">
+          <span class="card-header-badge badge-cyan">Rule 1: Addition Rule</span>
+          <h3 class="card-title">Consecutive / Separate Loops</h3>
+          <div class="card-body">
+            When loops execute sequentially one after another, their costs <strong>ADD</strong> together:
+            <div class="math-formula">T(n) = O(f(n)) + O(g(n)) = O(f(n) + g(n))</div>
+            Two separate loops of size $n$ execute $(n+1) + n + (n+1) + n = 4n+2$ steps $\implies \mathcal{O}(n)$, NOT $\mathcal{O}(n^2)$.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-amber">Rule 2: Multiplication Rule</span>
+          <h3 class="card-title">Nested Loops</h3>
+          <div class="card-body">
+            When a loop is placed inside another loop, their operations <strong>MULTIPLY</strong>:
+            <div class="math-formula">T(n) = O(f(n)) \cdot g(n))</div>
+            Outer loop running $n$ times containing an inner loop running $n$ times executes $n \times n = n^2$ iterations $\implies \mathcal{O}(n^2)$.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-rose">Rule 3: Triangular Loops</span>
+          <h3 class="card-title">Dependent Inner Loop: <code>j in range(i)</code></h3>
+          <div class="card-body">
+            Inner loop runs $0 + 1 + 2 + \dots + (n-1)$ times. Using Gauss's arithmetic series formula:
+            <div class="math-formula">\sum_{i=0}^{n-1} i = \frac{n(n-1)}{2} = \frac{n^2 - n}{2} \implies \mathcal{O}(n^2)</div>
+            <em>Exam Trap:</em> Do not assume it is $\mathcal{O}(n)$ because the inner loop is smaller!
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-emerald">Rule 4: Division / Halving</span>
+          <h3 class="card-title">Step Division: <code>i = i // 2</code></h3>
+          <div class="card-body">
+            If loop variable is divided or multiplied by $2$ each cycle, it only runs $\lfloor \log_2 n \rfloor + 1$ times before reaching $1$:
+            <div class="math-formula">n \to \frac{n}{2} \to \frac{n}{4} \dots \to 1 \implies \mathcal{O}(\log n)</div>
+            Outer loop of $n$ with inner halving loop $\implies \mathcal{O}(n \log n)$.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPONENT 2: Loop Complexity Step Counter -->
+    <section class="visualizer-card" id="sim-loop-analyzer">
+      <div class="visualizer-header">
+        <div class="vis-title-group">
+          <h3>⚡ Interactive Loop Step Counter & Line Tracer</h3>
+          <p>Select a loop structure from <code>complexity_calculation_examples.py</code>. Modify $N$ and see line execution step counts update live with exact formula derivations.</p>
+        </div>
+        <div class="controls-toolbar">
+          <div class="input-group">
+            <label for="loopNSlider">Input $N$:</label>
+            <input type="range" id="loopNSlider" min="1" max="20" value="5" oninput="updateLoopAnalyzer()">
+            <span id="loopNVal" style="font-family: var(--font-mono); font-weight: 700; color: var(--cyan);">5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="snippet-select-row" id="loopSnippetTabs">
+        <button class="snippet-btn active" onclick="selectLoopSnippet('single')">Single Loop O(n)</button>
+        <button class="snippet-btn" onclick="selectLoopSnippet('separate')">Two Separate Loops O(n)</button>
+        <button class="snippet-btn" onclick="selectLoopSnippet('nested')">Nested N×N O(n²)</button>
+        <button class="snippet-btn" onclick="selectLoopSnippet('triangular')">Triangular j &lt; i O(n²)</button>
+        <button class="snippet-btn" onclick="selectLoopSnippet('halving')">Halving i//2 O(log n)</button>
+        <button class="snippet-btn" onclick="selectLoopSnippet('nlogn')">N * Halving O(n log n)</button>
+      </div>
+
+      <div class="loop-sim-grid">
+        <div class="interactive-code-box" id="loopCodeDisplay">
+          <!-- Rendered by JS with step counters on each line -->
+        </div>
+
+        <div class="loop-math-summary">
+          <h4 style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Operation Formula</h4>
+          <div class="math-formula" id="loopFormulaDisplay" style="width: 100%; margin: 10px 0;">T(n) = 2n + 3</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Total Steps Executed for Current N:</div>
+          <div class="step-counter-display" id="totalStepCount">13 Steps</div>
+          <div style="margin-top: 14px; font-size: 0.88rem; color: var(--text-secondary);" id="loopExplanationText">
+            The loop header evaluates $(N+1)$ times (including the terminating check). The body runs $N$ times.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Master Theorem & Recurrences -->
+    <section class="content-section" id="master-theorem">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <h2 class="section-title">The Master Theorem for Divide-and-Conquer</h2>
+      </div>
+      <p class="section-desc">
+        Synthesized from <code class="tag">master_theorem_examples.py</code>. A powerful closed-form theorem to instantly solve recurrence relations of the form $T(n) = a T(n/b) + f(n)$.
+      </p>
+
+      <div class="math-callout">
+        <h4 style="font-weight: 800; font-size: 1.1rem; color: var(--cyan); margin-bottom: 8px;">The Master Recurrence Equation</h4>
+        <div class="math-formula" style="font-size: 1.25rem;">T(n) = a \cdot T\left(\frac{n}{b}\right) + f(n) \quad \text{where } f(n) = \Theta(n^k \log^p n)</div>
+        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 10px; line-height: 1.6;">
+          <ul style="margin-left: 20px;">
+            <li><strong>$a \ge 1$:</strong> The number of recursive subproblems generated in each call.</li>
+            <li><strong>$b &gt; 1$:</strong> The factor by which the problem size is divided at each step.</li>
+            <li><strong>$f(n)$:</strong> The computational work performed outside the recursive calls (e.g. dividing, splitting, or merging).</li>
+            <li><strong>$c_{\text{crit}} = \log_b a$:</strong> The <em>Critical Exponent</em> (represents the rate of work done at the leaf level of the recursion tree).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top: 20px;">
+        <div class="content-card" style="border-top: 3px solid var(--rose);">
+          <span class="card-header-badge badge-rose">Case 1: Leaves Dominate</span>
+          <h3 class="card-title">When $k &lt; \log_b a$</h3>
+          <div class="card-body">
+            Non-recursive work $f(n)$ grows <strong>slower</strong> than the recursive branching. Total work is concentrated at the leaf nodes.
+            <div class="math-formula">T(n) = \Theta\left(n^{\log_b a}\right)</div>
+            <strong>Example:</strong> $T(n) = 8T(n/2) + n^2 \implies a=8, b=2, k=2$. Since $\log_2 8 = 3 &gt; 2 \implies \Theta(n^3)$.
+          </div>
+        </div>
+
+        <div class="content-card" style="border-top: 3px solid var(--cyan);">
+          <span class="card-header-badge badge-cyan">Case 2: Balanced Work</span>
+          <h3 class="card-title">When $k = \log_b a$</h3>
+          <div class="card-body">
+            Non-recursive work is <strong>equal</strong> in rate to the branching. Every level of the recursion tree does the same amount of work.
+            <div class="math-formula">T(n) = \Theta\left(n^k \log^{p+1} n\right)</div>
+            <strong>Merge Sort:</strong> $T(n) = 2T(n/2) + n \implies a=2, b=2, k=1, p=0$. Since $\log_2 2 = 1 = k \implies \Theta(n \log n)$.
+            <br>
+            <strong>Binary Search:</strong> $T(n) = T(n/2) + 1 \implies a=1, b=2, k=0, p=0 \implies \Theta(\log n)$.
+          </div>
+        </div>
+
+        <div class="content-card" style="border-top: 3px solid var(--emerald);">
+          <span class="card-header-badge badge-emerald">Case 3: Root Dominates</span>
+          <h3 class="card-title">When $k &gt; \log_b a$</h3>
+          <div class="card-body">
+            Non-recursive work $f(n)$ grows <strong>faster</strong> than the branching. Work is heavily concentrated at the root node.
+            <div class="math-formula">T(n) = \Theta(f(n)) = \Theta(n^k \log^p n)</div>
+            <em>Requires regularity condition:</em> $a f(n/b) \le c f(n)$ for some $c &lt; 1$.
+            <br>
+            <strong>Example:</strong> $T(n) = 2T(n/2) + n^2 \implies \log_2 2 = 1 &lt; 2 \implies \Theta(n^2)$.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPONENT 3: Master Theorem Interactive Solver -->
+    <section class="visualizer-card" id="sim-master-solver">
+      <div class="visualizer-header">
+        <div class="vis-title-group">
+          <h3>🧮 Interactive Master Theorem Solver & Step-by-Step Engine</h3>
+          <p>Solve any divide-and-conquer recurrence. Select standard algorithm presets or input custom $a, b, k, p$ parameters.</p>
+        </div>
+      </div>
+
+      <div class="mt-preset-row">
+        <div class="input-group" style="width: 100%;">
+          <label for="mtPresetSelect" style="font-weight: 700;">Standard Algorithm Presets:</label>
+          <select id="mtPresetSelect" onchange="loadMTPreset(this.value)" style="flex: 1;">
+            <option value="mergesort">Merge Sort: T(n) = 2T(n/2) + n</option>
+            <option value="binarysearch">Binary Search: T(n) = T(n/2) + 1</option>
+            <option value="karatsuba">Karatsuba Fast Multiplication: T(n) = 3T(n/2) + n</option>
+            <option value="strassen">Strassen Matrix Multiplication: T(n) = 7T(n/2) + n²</option>
+            <option value="octree">Octree Cube Partitioning: T(n) = 8T(n/2) + n²</option>
+            <option value="quadtree">Quadtree Image Processing: T(n) = 4T(n/2) + n</option>
+            <option value="rootdom">Root-Heavy Divide & Conquer: T(n) = 2T(n/2) + n³</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-grid">
+        <div class="mt-input-panel">
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px;">Recurrence Parameters: $T(n) = a T(n/b) + \Theta(n^k \log^p n)$</h4>
+          <div class="mt-param-grid">
+            <div class="mt-field">
+              <label for="mtA">Number of subproblems ($a \ge 1$):</label>
+              <input type="number" id="mtA" value="2" min="1" step="1" oninput="solveMasterTheorem()">
+            </div>
+            <div class="mt-field">
+              <label for="mtB">Division factor ($b &gt; 1$):</label>
+              <input type="number" id="mtB" value="2" min="1.01" step="any" oninput="solveMasterTheorem()">
+            </div>
+            <div class="mt-field">
+              <label for="mtK">Polynomial power $k$ ($n^k$):</label>
+              <input type="number" id="mtK" value="1" min="0" step="any" oninput="solveMasterTheorem()">
+            </div>
+            <div class="mt-field">
+              <label for="mtP">Logarithmic power $p$ ($\log^p n$):</label>
+              <input type="number" id="mtP" value="0" step="1" oninput="solveMasterTheorem()">
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; padding: 14px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Current Active Equation:</div>
+            <div id="mtEqDisplay" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--cyan); margin-top: 4px;">
+              T(n) = 2T(n/2) + Θ(n)
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-output-panel">
+          <div>
+            <span class="card-header-badge badge-emerald" id="mtCaseBadge">Case 2: Balanced Work</span>
+            <div class="mt-result-badge" id="mtFinalComplexity">Θ(n log n)</div>
+            
+            <div class="mt-step-box" id="mtStepList">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+          <div style="font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 10px; margin-top: 10px;">
+            Verified against Akra-Bazzi & Cormen algorithms standard theorem specifications.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Recursion Analysis & Call Stack -->
+    <section class="content-section" id="recursion-mechanics">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <h2 class="section-title">Recursion Mechanics, Call Stack & Tree Traversal</h2>
+      </div>
+      <p class="section-desc">
+        Synthesized from <code class="tag">recursion_time_complexity.py</code>, <code class="tag">recursive_2.py</code>, and <code class="tag">similar_loop.py</code>. How recursion consumes memory on the OS call stack.
+      </p>
+
+      <div class="card-grid">
+        <div class="content-card">
+          <span class="card-header-badge badge-cyan">Linear Recursion</span>
+          <h3 class="card-title">1 Recursive Call: <code>factorial(n)</code></h3>
+          <div class="card-body">
+            $T(n) = T(n-1) + 1 \implies \mathcal{O}(n)$ time.
+            <br>
+            <strong>Stack Space:</strong> $\mathcal{O}(n)$ activation frames stored in memory before base case unwinds.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-rose">Binary Recursion</span>
+          <h3 class="card-title">2 Recursive Calls: <code>fibonacci(n)</code></h3>
+          <div class="card-body">
+            $T(n) = T(n-1) + T(n-2) + 1 \implies \mathcal{O}(2^n)$ time.
+            <br>
+            <strong>Stack Space:</strong> Only $\mathcal{O}(n)$ stack depth! Only the single active branch path exists on the call stack at any instant.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-amber">Recursion + Loop</span>
+          <h3 class="card-title">Loop Inside Recursion: <code>recursiveTwo</code></h3>
+          <div class="card-body">
+            From <code>recursive_2.py</code>: each call runs an $n$-iteration loop before calling $f(n-1)$:
+            <div class="math-formula">T(n) = T(n-1) + 2n + 2 \implies \mathcal{O}(n^2)</div>
+            Work accumulates: $n + (n-1) + \dots + 1 = \mathcal{O}(n^2)$.
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-indigo">Tail Recursion</span>
+          <h3 class="card-title">Tail Call Optimization (TCO)</h3>
+          <div class="card-body">
+            Recursive call is the <em>absolute last</em> action (no pending operations).
+            <br>
+            <strong>Python Note:</strong> Python does <strong>not</strong> optimize tail calls (default recursion limit: $1000$). In C/Scheme, TCO reuses 1 frame for $\mathcal{O}(1)$ space.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPONENT 4: Recursion Tree & Call Stack Visualizer -->
+    <section class="visualizer-card" id="sim-recursion-tree">
+      <div class="visualizer-header">
+        <div class="vis-title-group">
+          <h3>🌲 Interactive Recursion Tree & Call Stack Visualizer</h3>
+          <p>Step forward, backward, or auto-play through recursive calls. Watch stack frames push and pop while the recursion tree expands dynamically.</p>
+        </div>
+        <div class="controls-toolbar">
+          <div class="input-group">
+            <label for="recAlgoSelect">Algorithm:</label>
+            <select id="recAlgoSelect" onchange="initRecursionVisualizer()">
+              <option value="fact">Factorial (Linear Recursion)</option>
+              <option value="fib">Fibonacci (Binary Tree Branching)</option>
+              <option value="sum">Divide & Conquer Sum (Split Array)</option>
+              <option value="loop">RecursiveTwo (Recursion + Loop)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="recNSelect">N:</label>
+            <select id="recNSelect" onchange="initRecursionVisualizer()">
+              <option value="3">N = 3</option>
+              <option value="4" selected>N = 4</option>
+              <option value="5">N = 5</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="recPlayBtn" onclick="toggleRecursionPlay()">Play</button>
+          <button class="btn" onclick="stepRecursion(-1)">◀ Prev</button>
+          <button class="btn" onclick="stepRecursion(1)">Next ▶</button>
+          <button class="btn" onclick="initRecursionVisualizer()">Reset</button>
+        </div>
+      </div>
+
+      <div class="rec-visualizer-grid">
+        <!-- Call Stack Pane -->
+        <div class="stack-panel">
+          <div class="stack-header">
+            <span>Call Stack (Memory)</span>
+            <span id="stackDepthBadge" style="color: var(--cyan); font-family: var(--font-mono);">Depth: 0</span>
+          </div>
+          <div class="stack-container" id="stackContainer">
+            <!-- Rendered stack frames -->
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: 8px;">
+            Stack Base (Main Memory)
+          </div>
+        </div>
+
+        <!-- Recursion Tree Visual Pane -->
+        <div class="tree-panel">
+          <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">
+            <span>Recursion Tree Graph</span>
+            <span id="stepProgressDisplay">Step 0 / 0</span>
+          </div>
+          <svg id="recTreeSvg" viewBox="0 0 700 320">
+            <!-- Dynamically populated SVG nodes and links -->
+          </svg>
+
+          <div class="rec-log-box" id="recLogBox">
+            Ready. Click "Next" or "Play" to trace execution.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Empirical Performance Analysis -->
+    <section class="content-section" id="empirical-analysis">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <h2 class="section-title">Theoretical vs Empirical Performance Analysis</h2>
+      </div>
+      <p class="section-desc">
+        Synthesized from <code class="tag">performance_analysis.py</code>. Bridging mathematical Big-O bounds with real wall-clock measurements and memory profiling.
+      </p>
+
+      <div class="card-grid">
+        <div class="content-card">
+          <span class="card-header-badge badge-cyan">Methodology</span>
+          <h3 class="card-title">The Doubling Hypothesis Test</h3>
+          <div class="card-body">
+            Measure execution time $T(n)$ and $T(2n)$ using <code>time.perf_counter()</code>. The ratio $\frac{T(2n)}{T(n)}$ reveals the true asymptotic complexity:
+            <ul style="margin-left: 18px; margin-top: 6px;">
+              <li>$\approx 2 \implies \mathcal{O}(n)$ (Linear)</li>
+              <li>$\approx 4 \implies \mathcal{O}(n^2)$ (Quadratic)</li>
+              <li>$\approx 8 \implies \mathcal{O}(n^3)$ (Cubic)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <span class="card-header-badge badge-amber">Memory Accounting</span>
+          <h3 class="card-title">Auxiliary vs Total Space Complexity</h3>
+          <div class="card-body">
+            <strong>Total Space:</strong> Input memory + extra memory.
+            <br>
+            <strong>Auxiliary Space:</strong> <em>Only</em> the temporary extra memory allocated during algorithm execution (excluding input).
+            <br>
+            <em>Example:</em> In-place Bubble Sort has auxiliary space $\mathcal{O}(1)$. Recursive Fibonacci has auxiliary space $\mathcal{O}(n)$ for the call stack.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPONENT 5: Membership Search Sandbox -->
+    <section class="visualizer-card" id="sim-search-sandbox">
+      <div class="visualizer-header">
+        <div class="vis-title-group">
+          <h3>🔍 Live Search Complexity Sandbox</h3>
+          <p>Direct simulation of <code>intro_to_dsa.py</code>. Run real searches across up to 500,000 items and observe the live step count divergence.</p>
+        </div>
+        <div class="controls-toolbar">
+          <div class="input-group">
+            <label for="searchNSelect">Dataset Size $N$:</label>
+            <select id="searchNSelect" onchange="runSearchSandbox()">
+              <option value="100">100 items</option>
+              <option value="1000">1,000 items</option>
+              <option value="10000">10,000 items</option>
+              <option value="100000" selected>100,000 items</option>
+              <option value="500000">500,000 items</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="searchTargetType">Target Position:</label>
+            <select id="searchTargetType" onchange="runSearchSandbox()">
+              <option value="worst">Worst Case (Near End)</option>
+              <option value="best">Best Case (Index 0)</option>
+              <option value="random">Random Target</option>
+              <option value="missing">Absent / Missing Target</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="runSearchSandbox()">Run Search Benchmark</button>
+        </div>
+      </div>
+
+      <div class="sandbox-result-grid">
+        <div class="sandbox-card" id="cardLinear">
+          <span class="card-header-badge badge-rose">Unsorted List Scan</span>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Linear Search • O(n)</div>
+          <div class="sandbox-stat" id="statLinearSteps" style="color: var(--rose);">100,000</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary);" id="statLinearTime">0.0035 sec</div>
+        </div>
+
+        <div class="sandbox-card" id="cardBinary">
+          <span class="card-header-badge badge-amber">Sorted List Binary Search</span>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Halving Search • O(log n)</div>
+          <div class="sandbox-stat" id="statBinarySteps" style="color: var(--amber);">17</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary);" id="statBinaryTime">0.00001 sec</div>
+        </div>
+
+        <div class="sandbox-card winner" id="cardSet">
+          <span class="card-header-badge badge-emerald">Hash Set Lookup</span>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Hash Table • O(1) avg</div>
+          <div class="sandbox-stat" id="statSetSteps" style="color: var(--emerald);">1</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary);" id="statSetTime">0.000001 sec</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Interactive Knowledge Check Quiz -->
+    <section class="quiz-card" id="knowledge-quiz">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 1.4rem; font-weight: 800;">📝 Unit 1 Interactive Knowledge Check</h2>
+        <span id="quizScoreDisplay" style="font-family: var(--font-mono); font-weight: 700; color: var(--cyan);">Score: 0 / 6</span>
+      </div>
+
+      <div id="quizContainer">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+        <button class="btn" onclick="prevQuizQ()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextQuizQ()">Next Question ▶</button>
+      </div>
+    </section>
+
+    <!-- SECTION 9: Master Cheatsheet Matrix -->
+    <section class="content-section" id="cheatsheet">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <h2 class="section-title">Unit 1 Master Formula & Complexity Matrix</h2>
+      </div>
+      <p class="section-desc">Comprehensive reference summary of all algorithms, recurrence relations, and complexities covered across Unit 1.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm / Code Pattern</th>
+              <th>Recurrence / Formula</th>
+              <th>Best Case</th>
+              <th>Average Case</th>
+              <th>Worst Case</th>
+              <th>Auxiliary Space</th>
+              <th>Key Mechanics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Linear Search</strong></td>
+              <td>$T(n) = n$</td>
+              <td><span class="table-badge badge-emerald">&Omega;(1)</span></td>
+              <td><span class="table-badge badge-cyan">&Theta;(n)</span></td>
+              <td><span class="table-badge badge-rose">O(n)</span></td>
+              <td>$O(1)$</td>
+              <td>Sequential scan. Stops on match. No $\Theta$ overall.</td>
+            </tr>
+            <tr>
+              <td><strong>Binary Search</strong></td>
+              <td>$T(n) = T(n/2) + 1$</td>
+              <td><span class="table-badge badge-emerald">&Omega;(1)</span></td>
+              <td><span class="table-badge badge-emerald">&Theta;(log n)</span></td>
+              <td><span class="table-badge badge-emerald">O(log n)</span></td>
+              <td>$O(1)$ iter / $O(\log n)$ rec</td>
+              <td>Halves search space. Requires sorted array.</td>
+            </tr>
+            <tr>
+              <td><strong>Hash Set Lookup</strong></td>
+              <td>$T(n) = 1$</td>
+              <td><span class="table-badge badge-emerald">&Omega;(1)</span></td>
+              <td><span class="table-badge badge-emerald">&Theta;(1)</span></td>
+              <td><span class="table-badge badge-rose">O(n) coll</span></td>
+              <td>$O(n)$ table</td>
+              <td>Direct hash hashing to bucket.</td>
+            </tr>
+            <tr>
+              <td><strong>Merge Sort</strong></td>
+              <td>$T(n) = 2T(n/2) + n$</td>
+              <td><span class="table-badge badge-cyan">&Omega;(n log n)</span></td>
+              <td><span class="table-badge badge-cyan">&Theta;(n log n)</span></td>
+              <td><span class="table-badge badge-cyan">O(n log n)</span></td>
+              <td>$O(n)$</td>
+              <td>Master Theorem Case 2. Guaranteed $n \log n$.</td>
+            </tr>
+            <tr>
+              <td><strong>Factorial (Recursive)</strong></td>
+              <td>$T(n) = T(n-1) + 1$</td>
+              <td><span class="table-badge badge-cyan">&Theta;(n)</span></td>
+              <td><span class="table-badge badge-cyan">&Theta;(n)</span></td>
+              <td><span class="table-badge badge-cyan">O(n)</span></td>
+              <td>$O(n)$ stack</td>
+              <td>$n$ call stack activation frames deep.</td>
+            </tr>
+            <tr>
+              <td><strong>Fibonacci (Naive Rec)</strong></td>
+              <td>$T(n) = T(n-1) + T(n-2) + 1$</td>
+              <td><span class="table-badge badge-rose">&Omega;(2^n)</span></td>
+              <td><span class="table-badge badge-rose">&Theta;(2^n)</span></td>
+              <td><span class="table-badge badge-rose">O(2^n)</span></td>
+              <td>$O(n)$ max stack</td>
+              <td>Spawns binary tree of calls. Exponential work.</td>
+            </tr>
+            <tr>
+              <td><strong>RecursiveTwo (Loop inside)</strong></td>
+              <td>$T(n) = T(n-1) + 2n + 2$</td>
+              <td><span class="table-badge badge-amber">&Theta;(n^2)</span></td>
+              <td><span class="table-badge badge-amber">&Theta;(n^2)</span></td>
+              <td><span class="table-badge badge-amber">O(n^2)</span></td>
+              <td>$O(n)$ stack</td>
+              <td>From <code>recursive_2.py</code>. Sum of 1..n loop iterations.</td>
+            </tr>
+            <tr>
+              <td><strong>Triangular Loop</strong></td>
+              <td>$\sum_{i=0}^{n-1} i = \frac{n(n-1)}{2}$</td>
+              <td><span class="table-badge badge-amber">&Theta;(n^2)</span></td>
+              <td><span class="table-badge badge-amber">&Theta;(n^2)</span></td>
+              <td><span class="table-badge badge-amber">O(n^2)</span></td>
+              <td>$O(1)$</td>
+              <td>Arithmetic progression sum leads to quadratic growth.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="margin-top: 60px; padding: 24px 0; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <div>
+        <strong>Unit 1: Data Structures & Algorithms</strong> • Semester 2 Python Curriculum
+      </div>
+      <div>
+        Standalone Interactive Educational Artifact • Generated 2026
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Interactive Tooltip DOM -->
+  <div class="tooltip" id="globalTooltip"></div>
+
+  <!-- JavaScript Engine -->
+  <script>
+    /* ==========================================================================
+       1. THEME SWITCHER & CORE UTILITIES
+       ========================================================================== */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      
+      document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
+      document.getElementById('themeText').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      
+      // Refresh canvas chart colors
+      updateBigOChart();
+    }
+
+    function copyCode(btn) {
+      const pre = btn.parentElement.nextElementSibling;
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.style.borderColor = 'var(--emerald)';
+        btn.style.color = 'var(--emerald)';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }, 1500);
+      });
+    }
+
+    // Smooth sidebar active link on scroll
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('.content-section, .hero-banner, .visualizer-card, .quiz-card');
+      const navLinks = document.querySelectorAll('.nav-item a');
+      
+      let currentId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 100;
+        if (window.scrollY >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentId}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    /* ==========================================================================
+       2. VISUALIZER 1: BIG-O GROWTH CURVES CANVAS PLOTTER
+       ========================================================================== */
+    const bigOFuncs = [
+      { name: 'O(1) Constant', color: '#34d399', enabled: true, fn: n => 1 },
+      { name: 'O(log n) Logarithmic', color: '#38bdf8', enabled: true, fn: n => Math.log2(Math.max(1, n)) },
+      { name: 'O(n) Linear', color: '#818cf8', enabled: true, fn: n => n },
+      { name: 'O(n log n) Linearithmic', color: '#fbbf24', enabled: true, fn: n => n * Math.log2(Math.max(1, n)) },
+      { name: 'O(n²) Quadratic', color: '#f87171', enabled: true, fn: n => n * n },
+      { name: 'O(n³) Cubic', color: '#ec4899', enabled: false, fn: n => n * n * n },
+      { name: 'O(2ⁿ) Exponential', color: '#a855f7', enabled: true, fn: n => Math.pow(2, n) },
+      { name: 'O(n!) Factorial', color: '#ef4444', enabled: false, fn: n => factorialMath(n) }
+    ];
+
+    function factorialMath(n) {
+      if (n <= 1) return 1;
+      let res = 1;
+      for (let i = 2; i <= Math.min(n, 20); i++) res *= i;
+      return res;
+    }
+
+    function initBigOChart() {
+      const legendContainer = document.getElementById('chartLegend');
+      legendContainer.innerHTML = '';
+      
+      bigOFuncs.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'legend-item';
+        div.innerHTML = `
+          <input type="checkbox" id="chk_${idx}" ${item.enabled ? 'checked' : ''} onchange="toggleCurve(${idx})">
+          <div class="legend-color" style="background: ${item.color};"></div>
+          <label for="chk_${idx}" style="cursor: pointer;">${item.name}</label>
+        `;
+        legendContainer.appendChild(div);
+      });
+
+      updateBigOChart();
+    }
+
+    function toggleCurve(idx) {
+      bigOFuncs[idx].enabled = document.getElementById(`chk_${idx}`).checked;
+      updateBigOChart();
+    }
+
+    function resetBigOSim() {
+      document.getElementById('nSlider').value = 25;
+      document.getElementById('scaleSelect').value = 'log';
+      bigOFuncs[0].enabled = true;
+      bigOFuncs[1].enabled = true;
+      bigOFuncs[2].enabled = true;
+      bigOFuncs[3].enabled = true;
+      bigOFuncs[4].enabled = true;
+      bigOFuncs[5].enabled = false;
+      bigOFuncs[6].enabled = true;
+      bigOFuncs[7].enabled = false;
+      initBigOChart();
+    }
+
+    function updateBigOChart() {
+      const nMax = parseInt(document.getElementById('nSlider').value);
+      document.getElementById('nValDisplay').textContent = nMax;
+      document.getElementById('nSubDisplay').textContent = nMax;
+      
+      const isLog = document.getElementById('scaleSelect').value === 'log';
+      const canvas = document.getElementById('bigoCanvas');
+      const ctx = canvas.getContext('2d');
+      
+      // Handle HiDPI screens
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      
+      const width = rect.width;
+      const height = rect.height;
+      const padding = { top: 30, right: 40, bottom: 40, left: 60 };
+      const plotW = width - padding.left - padding.right;
+      const plotH = height - padding.top - padding.bottom;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Determine Max Y value
+      let maxVal = 100;
+      bigOFuncs.forEach(f => {
+        if (!f.enabled) return;
+        const val = f.fn(nMax);
+        if (Number.isFinite(val) && val > maxVal) maxVal = Math.min(val, 1e12);
+      });
+
+      const yMaxLog = Math.log10(Math.max(10, maxVal));
+      const yMinLog = 0; // log10(1) = 0
+
+      // Draw Grid Lines & Axes
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.strokeStyle = isDark ? '#1e293b' : '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = isDark ? '#64748b' : '#94a3b8';
+      ctx.font = '11px Fira Code';
+
+      // Horizontal Grid Lines
+      const gridLines = 5;
+      for (let i = 0; i <= gridLines; i++) {
+        const y = padding.top + (plotH / gridLines) * i;
+        ctx.beginPath();
+        ctx.moveTo(padding.left, y);
+        ctx.lineTo(width - padding.right, y);
+        ctx.stroke();
+
+        let label = '';
+        if (isLog) {
+          const exponent = yMaxLog - (i / gridLines) * (yMaxLog - yMinLog);
+          const raw = Math.pow(10, exponent);
+          label = raw >= 1e6 ? raw.toExponential(0) : (raw >= 1000 ? Math.round(raw).toLocaleString() : Math.round(raw));
+        } else {
+          const raw = maxVal * (1 - i / gridLines);
+          label = raw >= 1e6 ? raw.toExponential(1) : Math.round(raw).toLocaleString();
+        }
+        ctx.textAlign = 'right';
+        ctx.fillText(label, padding.left - 10, y + 4);
+      }
+
+      // Vertical Grid Lines
+      for (let i = 0; i <= 5; i++) {
+        const x = padding.left + (plotW / 5) * i;
+        ctx.beginPath();
+        ctx.moveTo(x, padding.top);
+        ctx.lineTo(x, height - padding.bottom);
+        ctx.stroke();
+
+        const nVal = Math.round((nMax / 5) * i);
+        ctx.textAlign = 'center';
+        ctx.fillText(`N=${nVal}`, x, height - padding.bottom + 18);
+      }
+
+      // Plot Curves
+      bigOFuncs.forEach(f => {
+        if (!f.enabled) return;
+
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+
+        const steps = 80;
+        let started = false;
+
+        for (let s = 1; s <= steps; s++) {
+          const n = (nMax / steps) * s;
+          const val = f.fn(n);
+          if (!Number.isFinite(val) || val <= 0) continue;
+
+          const x = padding.left + (n / nMax) * plotW;
+          let y = 0;
+
+          if (isLog) {
+            const logVal = Math.log10(Math.max(1, val));
+            const normY = (logVal - yMinLog) / (yMaxLog - yMinLog);
+            y = padding.top + plotH * (1 - Math.min(1, Math.max(0, normY)));
+          } else {
+            const normY = val / maxVal;
+            y = padding.top + plotH * (1 - Math.min(1, Math.max(0, normY)));
+          }
+
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+      });
+
+      // Update CPU Perf comparison cards
+      updateCPUPerfGrid(nMax);
+    }
+
+    function updateCPUPerfGrid(n) {
+      const grid = document.getElementById('cpuPerfGrid');
+      grid.innerHTML = '';
+      
+      const cpuSpeed = 3e9; // 3 GHz -> 3 billion ops/sec
+
+      bigOFuncs.forEach(f => {
+        const ops = f.fn(n);
+        let opsFormatted = '';
+        let timeFormatted = '';
+
+        if (!Number.isFinite(ops) || ops > 1e100) {
+          opsFormatted = '> 10¹⁰⁰ ops';
+          timeFormatted = '💥 > Universe Age';
+        } else if (ops >= 1e15) {
+          opsFormatted = ops.toExponential(2);
+          const secs = ops / cpuSpeed;
+          const years = secs / (3600 * 24 * 365.25);
+          timeFormatted = `⏳ ${years.toExponential(1)} Years`;
+        } else {
+          opsFormatted = ops >= 1e6 ? ops.toExponential(2) : Math.round(ops).toLocaleString();
+          const secs = ops / cpuSpeed;
+          if (secs < 1e-6) timeFormatted = `${(secs * 1e9).toFixed(2)} ns (Instant)`;
+          else if (secs < 1e-3) timeFormatted = `${(secs * 1e6).toFixed(2)} µs (Instant)`;
+          else if (secs < 1) timeFormatted = `${(secs * 1e3).toFixed(2)} ms`;
+          else if (secs < 60) timeFormatted = `${secs.toFixed(2)} sec`;
+          else timeFormatted = `${(secs / 60).toFixed(2)} min`;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'content-card';
+        card.style.padding = '14px';
+        card.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <div style="width: 10px; height: 10px; border-radius: 2px; background: ${f.color};"></div>
+            <strong style="font-size: 0.82rem;">${f.name.split(' ')[0]}</strong>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; margin: 4px 0; color: ${f.color};">
+            ${opsFormatted}
+          </div>
+          <div style="font-size: 0.76rem; color: var(--text-muted);">${timeFormatted}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       3. VISUALIZER 2: MASTER THEOREM SOLVER
+       ========================================================================== */
+    const mtPresets = {
+      mergesort: { a: 2, b: 2, k: 1, p: 0, desc: 'Merge Sort divides array into 2 halves (a=2, b=2) with linear O(n) merge time (k=1, p=0).' },
+      binarysearch: { a: 1, b: 2, k: 0, p: 0, desc: 'Binary search checks 1 sub-half (a=1, b=2) with constant O(1) midpoint check (k=0, p=0).' },
+      karatsuba: { a: 3, b: 2, k: 1, p: 0, desc: 'Karatsuba fast multiplication splits into 3 subproblems of size n/2 with linear additions (k=1).' },
+      strassen: { a: 7, b: 2, k: 2, p: 0, desc: 'Strassen matrix mult makes 7 submatrix multiplies (a=7, b=2) with O(n²) submatrix additions.' },
+      octree: { a: 8, b: 2, k: 2, p: 0, desc: 'Octree splits 3D cube into 8 sub-cubes with O(n²) boundary processing work.' },
+      quadtree: { a: 4, b: 2, k: 1, p: 0, desc: 'Quadtree 2D image processing divides into 4 quadrants with O(n) line scan work.' },
+      rootdom: { a: 2, b: 2, k: 3, p: 0, desc: 'Root-dominated divide-and-conquer: cubic work outside recursions dominates tree leaves.' }
+    };
+
+    function loadMTPreset(key) {
+      const p = mtPresets[key];
+      if (!p) return;
+      document.getElementById('mtA').value = p.a;
+      document.getElementById('mtB').value = p.b;
+      document.getElementById('mtK').value = p.k;
+      document.getElementById('mtP').value = p.p;
+      solveMasterTheorem();
+    }
+
+    function solveMasterTheorem() {
+      const a = parseFloat(document.getElementById('mtA').value);
+      const b = parseFloat(document.getElementById('mtB').value);
+      const k = parseFloat(document.getElementById('mtK').value);
+      const p = parseFloat(document.getElementById('mtP').value);
+
+      const eqDiv = document.getElementById('mtEqDisplay');
+      const badge = document.getElementById('mtCaseBadge');
+      const resultDiv = document.getElementById('mtFinalComplexity');
+      const stepList = document.getElementById('mtStepList');
+
+      if (isNaN(a) || a < 1 || isNaN(b) || b <= 1 || isNaN(k) || k < 0 || isNaN(p)) {
+        eqDiv.textContent = 'Invalid parameters (a ≥ 1, b > 1, k ≥ 0)';
+        resultDiv.textContent = 'Invalid Input';
+        stepList.innerHTML = '<p style="color: var(--rose);">Please provide valid numeric values for a, b, k, and p.</p>';
+        return;
+      }
+
+      // Format current active equation
+      let fnStr = '';
+      if (k === 0 && p === 0) fnStr = '1';
+      else if (k === 1 && p === 0) fnStr = 'n';
+      else if (k > 0 && p === 0) fnStr = `n^${k}`;
+      else if (k === 0 && p === 1) fnStr = 'log n';
+      else if (k === 0 && p > 1) fnStr = `log^${p} n`;
+      else fnStr = `n^${k} log^${p} n`;
+
+      eqDiv.textContent = `T(n) = ${a}T(n/${b}) + Θ(${fnStr})`;
+
+      // Calculate critical exponent c = log_b(a)
+      const c = Math.log(a) / Math.log(b);
+      const cRounded = Math.round(c * 1000) / 1000;
+      const kRounded = Math.round(k * 1000) / 1000;
+
+      const eps = 1e-6;
+      let finalComp = '';
+      let caseText = '';
+      let badgeClass = '';
+      let explanation = '';
+
+      if (k < c - eps) {
+        // CASE 1
+        caseText = 'Case 1: Leaves Dominate (k < log_b a)';
+        badgeClass = 'badge-rose';
+        const powerStr = Math.abs(c - Math.round(c)) < eps ? `${Math.round(c)}` : `log_${b}(${a}) ≈ ${cRounded}`;
+        finalComp = `Θ(n^${powerStr})`;
+        explanation = `
+          <li><strong>Step 1: Compute Critical Exponent:</strong> $\\log_b(a) = \\log_{${b}}(${a}) = ${cRounded}$.</li>
+          <li><strong>Step 2: Compare with $k$:</strong> Non-recursive power $k = ${kRounded} < ${cRounded}$.</li>
+          <li><strong>Step 3: Conclusion:</strong> Work is strictly dominated by the leaves of the recursion tree. Total complexity is $\\Theta(n^{\\log_b a}) = \\mathbf{${finalComp}}$.</li>
+        `;
+      } else if (Math.abs(k - c) <= eps) {
+        // CASE 2
+        caseText = 'Case 2: Balanced Work (k = log_b a)';
+        badgeClass = 'badge-cyan';
+        
+        let logPower = p + 1;
+        let logStr = logPower === 1 ? 'log n' : `log^${logPower} n`;
+        
+        if (k === 0) {
+          finalComp = `Θ(${logStr})`;
+        } else if (k === 1) {
+          finalComp = `Θ(n ${logStr})`;
+        } else {
+          finalComp = `Θ(n^${kRounded} ${logStr})`;
+        }
+
+        explanation = `
+          <li><strong>Step 1: Compute Critical Exponent:</strong> $\\log_b(a) = \\log_{${b}}(${a}) = ${cRounded}$.</li>
+          <li><strong>Step 2: Compare with $k$:</strong> $k = ${kRounded} = \\log_b(a)$. Equal work at each recursion level!</li>
+          <li><strong>Step 3: Factor in Logarithmic Work $p$:</strong> $p = ${p} > -1 \\implies$ Multiply by $\\log^{p+1}(n) = \\log^{${p+1}}(n)$.</li>
+          <li><strong>Step 4: Conclusion:</strong> Total complexity is $\\mathbf{${finalComp}}$.</li>
+        `;
+      } else {
+        // CASE 3
+        caseText = 'Case 3: Root Dominates (k > log_b a)';
+        badgeClass = 'badge-emerald';
+        finalComp = `Θ(${fnStr})`;
+        explanation = `
+          <li><strong>Step 1: Compute Critical Exponent:</strong> $\\log_b(a) = \\log_{${b}}(${a}) = ${cRounded}$.</li>
+          <li><strong>Step 2: Compare with $k$:</strong> Non-recursive power $k = ${kRounded} > ${cRounded}$.</li>
+          <li><strong>Step 3: Regularity Condition:</strong> $a f(n/b) \\le c f(n)$ holds because polynomial power $k$ at the root overwhelms all lower levels.</li>
+          <li><strong>Step 4: Conclusion:</strong> Total complexity is dominated by the root work: $\\mathbf{${finalComp}}$.</li>
+        `;
+      }
+
+      badge.className = `card-header-badge ${badgeClass}`;
+      badge.textContent = caseText;
+      resultDiv.textContent = finalComp;
+      stepList.innerHTML = `<ol style="margin-left: 18px;">${explanation}</ol>`;
+    }
+
+    /* ==========================================================================
+       4. VISUALIZER 3: RECURSION TREE & CALL STACK ANIMATOR
+       ========================================================================== */
+    let recState = {
+      algo: 'fact',
+      n: 4,
+      steps: [],
+      currentStepIdx: 0,
+      timer: null,
+      isPlaying: false
+    };
+
+    function initRecursionVisualizer() {
+      if (recState.timer) clearInterval(recState.timer);
+      recState.isPlaying = false;
+      document.getElementById('recPlayBtn').textContent = 'Play';
+
+      recState.algo = document.getElementById('recAlgoSelect').value;
+      recState.n = parseInt(document.getElementById('recNSelect').value);
+      recState.steps = generateRecursionSteps(recState.algo, recState.n);
+      recState.currentStepIdx = 0;
+
+      renderRecursionStep();
+    }
+
+    function generateRecursionSteps(algo, n) {
+      const steps = [];
+      let callIdCounter = 0;
+
+      if (algo === 'fact') {
+        function factTrace(val, depth, parentId) {
+          const myId = ++callIdCounter;
+          steps.push({
+            type: 'PUSH',
+            id: myId,
+            parentId: parentId,
+            name: `fact(${val})`,
+            val: val,
+            depth: depth,
+            msg: `Calling fact(${val}) -> Pushing new activation frame to call stack (Depth: ${depth}).`
+          });
+
+          if (val <= 1) {
+            steps.push({
+              type: 'BASE',
+              id: myId,
+              parentId: parentId,
+              name: `fact(${val})`,
+              ret: 1,
+              depth: depth,
+              msg: `Base case hit! fact(${val}) returns 1 immediately.`
+            });
+            steps.push({
+              type: 'POP',
+              id: myId,
+              parentId: parentId,
+              name: `fact(${val})`,
+              ret: 1,
+              depth: depth,
+              msg: `Popping fact(${val}) from stack with return value 1.`
+            });
+            return 1;
+          }
+
+          const childRet = factTrace(val - 1, depth + 1, myId);
+          const myRet = val * childRet;
+
+          steps.push({
+            type: 'COMPUTE',
+            id: myId,
+            parentId: parentId,
+            name: `fact(${val})`,
+            ret: myRet,
+            depth: depth,
+            msg: `Resuming fact(${val}): computing ${val} * ${childRet} = ${myRet}.`
+          });
+
+          steps.push({
+            type: 'POP',
+            id: myId,
+            parentId: parentId,
+            name: `fact(${val})`,
+            ret: myRet,
+            depth: depth,
+            msg: `Popping fact(${val}) from stack with return value ${myRet}.`
+          });
+          return myRet;
+        }
+        factTrace(n, 1, null);
+      } else if (algo === 'fib') {
+        function fibTrace(val, depth, parentId, branchLabel) {
+          const myId = ++callIdCounter;
+          steps.push({
+            type: 'PUSH',
+            id: myId,
+            parentId: parentId,
+            name: `fib(${val})`,
+            val: val,
+            depth: depth,
+            branch: branchLabel,
+            msg: `Calling fib(${val}) [${branchLabel || 'Root'}] -> Stack depth is now ${depth}.`
+          });
+
+          if (val <= 1) {
+            steps.push({
+              type: 'BASE',
+              id: myId,
+              parentId: parentId,
+              name: `fib(${val})`,
+              ret: val,
+              depth: depth,
+              msg: `Base case: fib(${val}) returns ${val}.`
+            });
+            steps.push({
+              type: 'POP',
+              id: myId,
+              parentId: parentId,
+              name: `fib(${val})`,
+              ret: val,
+              depth: depth,
+              msg: `Popping fib(${val}) with return value ${val}.`
+            });
+            return val;
+          }
+
+          const left = fibTrace(val - 1, depth + 1, myId, 'Left');
+          const right = fibTrace(val - 2, depth + 1, myId, 'Right');
+          const total = left + right;
+
+          steps.push({
+            type: 'COMPUTE',
+            id: myId,
+            parentId: parentId,
+            name: `fib(${val})`,
+            ret: total,
+            depth: depth,
+            msg: `Computed fib(${val}) = left(${left}) + right(${right}) = ${total}.`
+          });
+
+          steps.push({
+            type: 'POP',
+            id: myId,
+            parentId: parentId,
+            name: `fib(${val})`,
+            ret: total,
+            depth: depth,
+            msg: `Popping fib(${val}) with return value ${total}.`
+          });
+          return total;
+        }
+        fibTrace(Math.min(n, 4), 1, null, 'Root');
+      } else if (algo === 'sum') {
+        function sumTrace(arrStr, depth, parentId) {
+          const myId = ++callIdCounter;
+          steps.push({
+            type: 'PUSH',
+            id: myId,
+            parentId: parentId,
+            name: `sum(${arrStr})`,
+            depth: depth,
+            msg: `Divide & Conquer Sum on [${arrStr}] -> Stack depth: ${depth}.`
+          });
+
+          const items = arrStr.split(',').map(x => parseInt(x.trim()));
+          if (items.length <= 1) {
+            const ret = items[0] || 0;
+            steps.push({
+              type: 'BASE',
+              id: myId,
+              parentId: parentId,
+              name: `sum(${arrStr})`,
+              ret: ret,
+              depth: depth,
+              msg: `Base subproblem: array size ≤ 1 -> returns ${ret}.`
+            });
+            steps.push({
+              type: 'POP',
+              id: myId,
+              parentId: parentId,
+              name: `sum(${arrStr})`,
+              ret: ret,
+              depth: depth,
+              msg: `Popping sum([${arrStr}]) with value ${ret}.`
+            });
+            return ret;
+          }
+
+          const mid = Math.floor(items.length / 2);
+          const leftStr = items.slice(0, mid).join(',');
+          const rightStr = items.slice(mid).join(',');
+
+          const lRet = sumTrace(leftStr, depth + 1, myId);
+          const rRet = sumTrace(rightStr, depth + 1, myId);
+          const total = lRet + rRet;
+
+          steps.push({
+            type: 'COMPUTE',
+            id: myId,
+            parentId: parentId,
+            name: `sum(${arrStr})`,
+            ret: total,
+            depth: depth,
+            msg: `Combining left (${lRet}) + right (${rRet}) = ${total}.`
+          });
+
+          steps.push({
+            type: 'POP',
+            id: myId,
+            parentId: parentId,
+            name: `sum(${arrStr})`,
+            ret: total,
+            depth: depth,
+            msg: `Popping sum([${arrStr}]) with return value ${total}.`
+          });
+          return total;
+        }
+        const sample = Array.from({ length: n }, (_, i) => i + 1).join(',');
+        sumTrace(sample, 1, null);
+      } else {
+        // recursiveTwo (Loop inside)
+        function recTwoTrace(val, depth, parentId) {
+          const myId = ++callIdCounter;
+          steps.push({
+            type: 'PUSH',
+            id: myId,
+            parentId: parentId,
+            name: `recTwo(${val})`,
+            depth: depth,
+            msg: `Calling recursiveTwo(${val}) from recursive_2.py (Depth: ${depth}).`
+          });
+
+          if (val <= 0) {
+            steps.push({
+              type: 'BASE',
+              id: myId,
+              parentId: parentId,
+              name: `recTwo(0)`,
+              ret: 'done',
+              depth: depth,
+              msg: `Base condition n <= 0 reached. Returning.`
+            });
+            steps.push({
+              type: 'POP',
+              id: myId,
+              parentId: parentId,
+              name: `recTwo(0)`,
+              depth: depth,
+              msg: `Popping recTwo(0).`
+            });
+            return;
+          }
+
+          steps.push({
+            type: 'LOOP',
+            id: myId,
+            parentId: parentId,
+            name: `recTwo(${val})`,
+            depth: depth,
+            msg: `Executing loop: for i in range(${val}) -> printing 1..${val} (Cost: 2n+1).`
+          });
+
+          recTwoTrace(val - 1, depth + 1, myId);
+
+          steps.push({
+            type: 'POP',
+            id: myId,
+            parentId: parentId,
+            name: `recTwo(${val})`,
+            depth: depth,
+            msg: `Popping recTwo(${val}) from call stack.`
+          });
+        }
+        recTwoTrace(n, 1, null);
+      }
+
+      return steps;
+    }
+
+    function stepRecursion(dir) {
+      if (recState.isPlaying) toggleRecursionPlay();
+      const nextIdx = recState.currentStepIdx + dir;
+      if (nextIdx >= 0 && nextIdx < recState.steps.length) {
+        recState.currentStepIdx = nextIdx;
+        renderRecursionStep();
+      }
+    }
+
+    function toggleRecursionPlay() {
+      const btn = document.getElementById('recPlayBtn');
+      if (recState.isPlaying) {
+        clearInterval(recState.timer);
+        recState.isPlaying = false;
+        btn.textContent = 'Play';
+      } else {
+        recState.isPlaying = true;
+        btn.textContent = 'Pause';
+        recState.timer = setInterval(() => {
+          if (recState.currentStepIdx < recState.steps.length - 1) {
+            recState.currentStepIdx++;
+            renderRecursionStep();
+          } else {
+            clearInterval(recState.timer);
+            recState.isPlaying = false;
+            btn.textContent = 'Replay';
+          }
+        }, 900);
+      }
+    }
+
+    function renderRecursionStep() {
+      const step = recState.steps[recState.currentStepIdx];
+      if (!step) return;
+
+      document.getElementById('stepProgressDisplay').textContent = `Step ${recState.currentStepIdx + 1} / ${recState.steps.length}`;
+      document.getElementById('recLogBox').textContent = step.msg;
+
+      // Reconstruct active call stack at this step
+      const activeStack = [];
+      for (let i = 0; i <= recState.currentStepIdx; i++) {
+        const s = recState.steps[i];
+        if (s.type === 'PUSH') {
+          activeStack.push(s);
+        } else if (s.type === 'POP') {
+          activeStack.pop();
+        }
+      }
+
+      document.getElementById('stackDepthBadge').textContent = `Depth: ${activeStack.length}`;
+
+      const stackContainer = document.getElementById('stackContainer');
+      stackContainer.innerHTML = '';
+      activeStack.forEach((frame, idx) => {
+        const isTop = idx === activeStack.length - 1;
+        const div = document.createElement('div');
+        div.className = `stack-frame ${isTop ? 'active' : ''}`;
+        div.innerHTML = `
+          <span><strong>${frame.name}</strong></span>
+          <span style="font-size: 0.75rem; color: var(--cyan);">${isTop ? '▶ Executing' : 'Waiting'}</span>
+        `;
+        stackContainer.appendChild(div);
+      });
+
+      // Render Tree SVG
+      renderTreeSvg(step);
+    }
+
+    function renderTreeSvg(currentStep) {
+      const svg = document.getElementById('recTreeSvg');
+      svg.innerHTML = '';
+
+      // Collect all unique nodes up to current step
+      const nodesMap = new Map();
+      const edges = [];
+
+      for (let i = 0; i <= recState.currentStepIdx; i++) {
+        const s = recState.steps[i];
+        if (!nodesMap.has(s.id)) {
+          nodesMap.set(s.id, {
+            id: s.id,
+            name: s.name,
+            parentId: s.parentId,
+            status: 'active',
+            ret: null
+          });
+          if (s.parentId) {
+            edges.push({ from: s.parentId, to: s.id });
+          }
+        }
+        if (s.ret !== undefined && s.ret !== null) {
+          nodesMap.get(s.id).ret = s.ret;
+          nodesMap.get(s.id).status = 'done';
+        }
+      }
+
+      // Compute tree layout coordinates (BFS level layout)
+      const levels = {};
+      nodesMap.forEach(n => {
+        // Calculate depth
+        let d = 0;
+        let curr = n;
+        while (curr.parentId && nodesMap.has(curr.parentId)) {
+          d++;
+          curr = nodesMap.get(curr.parentId);
+        }
+        n.depth = d;
+        if (!levels[d]) levels[d] = [];
+        levels[d].push(n);
+      });
+
+      const totalDepths = Object.keys(levels).length;
+      const svgW = 700;
+      const svgH = 320;
+      const ySpacing = svgH / Math.max(totalDepths + 1, 4);
+
+      Object.keys(levels).forEach(d => {
+        const row = levels[d];
+        const xSpacing = svgW / (row.length + 1);
+        row.forEach((n, idx) => {
+          n.x = xSpacing * (idx + 1);
+          n.y = 40 + d * ySpacing;
+        });
+      });
+
+      // Draw Edges
+      edges.forEach(e => {
+        const fromNode = nodesMap.get(e.from);
+        const toNode = nodesMap.get(e.to);
+        if (fromNode && toNode) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', fromNode.x);
+          line.setAttribute('y1', fromNode.y);
+          line.setAttribute('x2', toNode.x);
+          line.setAttribute('y2', toNode.y);
+          line.setAttribute('stroke', '#334155');
+          line.setAttribute('stroke-width', '2');
+          svg.appendChild(line);
+        }
+      });
+
+      // Draw Nodes
+      nodesMap.forEach(n => {
+        const isCurrent = n.id === currentStep.id;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', n.x);
+        circle.setAttribute('cy', n.y);
+        circle.setAttribute('r', isCurrent ? '22' : '18');
+        
+        let fill = '#1e293b';
+        let stroke = '#64748b';
+        if (n.status === 'done') {
+          fill = '#064e3b';
+          stroke = '#34d399';
+        }
+        if (isCurrent) {
+          fill = '#0369a1';
+          stroke = '#38bdf8';
+        }
+
+        circle.setAttribute('fill', fill);
+        circle.setAttribute('stroke', stroke);
+        circle.setAttribute('stroke-width', isCurrent ? '3' : '2');
+        g.appendChild(circle);
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', n.x);
+        text.setAttribute('y', n.y + 4);
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('fill', '#f8fafc');
+        text.setAttribute('font-size', '10px');
+        text.setAttribute('font-family', 'Fira Code');
+        text.textContent = n.ret !== null ? `${n.name.split('(')[1].replace(')', '')}→${n.ret}` : n.name.split('(')[1].replace(')', '');
+        g.appendChild(text);
+
+        svg.appendChild(g);
+      });
+    }
+
+    /* ==========================================================================
+       5. VISUALIZER 4: LOOP COMPLEXITY STEP COUNTER
+       ========================================================================== */
+    const loopSnippets = {
+      single: {
+        title: 'Single Loop O(n)',
+        formula: 'T(n) = 1 + (n+1) + n + 1 = 2n + 3',
+        complexity: 'O(n)',
+        calc: n => 2 * n + 3,
+        lines: [
+          { code: 'def single_loop(n):', count: n => 1 },
+          { code: '    total = 0', count: n => 1 },
+          { code: '    for i in range(n):', count: n => `${n + 1} times (true n times, 1 exit check)` },
+          { code: '        total += i', count: n => `${n} times` },
+          { code: '    return total', count: n => 1 }
+        ],
+        desc: 'The single for-loop condition evaluates N+1 times. The inside body executes N times. Dropping constants leaves O(n).'
+      },
+      separate: {
+        title: 'Two Separate Consecutive Loops O(n)',
+        formula: 'T(n) = 2(n+1) + 2n = 4n + 2',
+        complexity: 'O(n)',
+        calc: n => 4 * n + 2,
+        lines: [
+          { code: 'def two_separate_loops(n):', count: n => 1 },
+          { code: '    for i in range(n):', count: n => `${n + 1} times` },
+          { code: '        print(i)', count: n => `${n} times` },
+          { code: '    for j in range(n):', count: n => `${n + 1} times` },
+          { code: '        print(j)', count: n => `${n} times` },
+          { code: '    return', count: n => 1 }
+        ],
+        desc: 'Consecutive loops add their operations: O(n) + O(n) = O(2n) = O(n). They do NOT multiply!'
+      },
+      nested: {
+        title: 'Nested Loop N×N O(n²)',
+        formula: 'T(n) = 1 + (n+1) + n(n+1) + n² = 2n² + 2n + 2',
+        complexity: 'O(n²)',
+        calc: n => 2 * n * n + 2 * n + 2,
+        lines: [
+          { code: 'def nested_loop(n):', count: n => 1 },
+          { code: '    count = 0', count: n => 1 },
+          { code: '    for i in range(n):', count: n => `${n + 1} times` },
+          { code: '        for j in range(n):', count: n => `${n * (n + 1)} times (n × [n+1])` },
+          { code: '            count += 1', count: n => `${n * n} times (n²)` },
+          { code: '    return count', count: n => 1 }
+        ],
+        desc: 'Inner loop executes completely for each outer iteration: N outer × N inner = N² operations.'
+      },
+      triangular: {
+        title: 'Triangular Loop j < i O(n²)',
+        formula: 'T(n) = n(n-1)/2 + 2n + 2',
+        complexity: 'O(n²)',
+        calc: n => Math.floor((n * (n - 1)) / 2) + 2 * n + 2,
+        lines: [
+          { code: 'def triangular_loop(n):', count: n => 1 },
+          { code: '    count = 0', count: n => 1 },
+          { code: '    for i in range(n):', count: n => `${n + 1} times` },
+          { code: '        for j in range(i):', count: n => `0+1+2+...+(n-1) = ${Math.floor((n * (n - 1)) / 2)} times` },
+          { code: '            count += 1', count: n => `${Math.floor((n * (n - 1)) / 2)} times` },
+          { code: '    return count', count: n => 1 }
+        ],
+        desc: 'Sum of arithmetic progression 1 to N-1 equals N(N-1)/2 = (N² - N)/2. The highest order term is still N²!'
+      },
+      halving: {
+        title: 'Halving Loop i // 2 O(log n)',
+        formula: 'T(n) = 2 ⌊log₂ n⌋ + 2',
+        complexity: 'O(log n)',
+        calc: n => 2 * Math.floor(Math.log2(Math.max(1, n))) + 2,
+        lines: [
+          { code: 'def halving_loop(n):', count: n => 1 },
+          { code: '    count, i = 0, n', count: n => 1 },
+          { code: '    while i > 1:', count: n => `${Math.floor(Math.log2(Math.max(1, n))) + 1} checks` },
+          { code: '        i = i // 2', count: n => `${Math.floor(Math.log2(Math.max(1, n)))} halvings` },
+          { code: '        count += 1', count: n => `${Math.floor(Math.log2(Math.max(1, n)))} additions` },
+          { code: '    return count', count: n => 1 }
+        ],
+        desc: 'Repeatedly dividing by 2 halves the input space every step, taking exactly log₂(N) steps to reach 1.'
+      },
+      nlogn: {
+        title: 'Outer Loop * Halving Inner Loop O(n log n)',
+        formula: 'T(n) = n · ⌊log₂ n⌋ + 2n + 2',
+        complexity: 'O(n log n)',
+        calc: n => n * Math.floor(Math.log2(Math.max(1, n))) + 2 * n + 2,
+        lines: [
+          { code: 'def n_log_n_loop(n):', count: n => 1 },
+          { code: '    count = 0', count: n => 1 },
+          { code: '    for i in range(n):', count: n => `${n + 1} times` },
+          { code: '        j = n', count: n => `${n} resets` },
+          { code: '        while j > 1:', count: n => `${n * (Math.floor(Math.log2(Math.max(1, n))) + 1)} times` },
+          { code: '            j = j // 2; count += 1', count: n => `${n * Math.floor(Math.log2(Math.max(1, n)))} times` },
+          { code: '    return count', count: n => 1 }
+        ],
+        desc: 'Outer loop runs N times, inner loop runs log₂(N) times on each outer pass: N × log N = O(n log n).'
+      }
+    };
+
+    let currentSnippetKey = 'single';
+
+    function selectLoopSnippet(key) {
+      currentSnippetKey = key;
+      const btns = document.querySelectorAll('#loopSnippetTabs button');
+      btns.forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      updateLoopAnalyzer();
+    }
+
+    function updateLoopAnalyzer() {
+      const n = parseInt(document.getElementById('loopNSlider').value);
+      document.getElementById('loopNVal').textContent = n;
+      
+      const snippet = loopSnippets[currentSnippetKey];
+      document.getElementById('loopFormulaDisplay').textContent = snippet.formula;
+      document.getElementById('totalStepCount').textContent = `${snippet.calc(n)} Steps`;
+      document.getElementById('loopExplanationText').textContent = snippet.desc;
+
+      const codeContainer = document.getElementById('loopCodeDisplay');
+      codeContainer.innerHTML = '';
+
+      snippet.lines.forEach((lineObj, idx) => {
+        const lineDiv = document.createElement('div');
+        lineDiv.className = 'code-line';
+        lineDiv.innerHTML = `
+          <span><code>${lineObj.code}</code></span>
+          <span class="line-count-tag"># ${lineObj.count(n)}</span>
+        `;
+        codeContainer.appendChild(lineDiv);
+      });
+    }
+
+    /* ==========================================================================
+       6. VISUALIZER 5: MEMBERSHIP SEARCH BENCHMARK
+       ========================================================================== */
+    function runSearchSandbox() {
+      const n = parseInt(document.getElementById('searchNSelect').value);
+      const targetType = document.getElementById('searchTargetType').value;
+
+      let linearSteps = 0;
+      let binarySteps = 0;
+      let setSteps = 1;
+
+      if (targetType === 'best') {
+        linearSteps = 1;
+        binarySteps = Math.floor(Math.log2(n) / 2) || 1;
+      } else if (targetType === 'worst' || targetType === 'missing') {
+        linearSteps = n;
+        binarySteps = Math.floor(Math.log2(n)) + 1;
+      } else {
+        linearSteps = Math.floor(n / 2);
+        binarySteps = Math.floor(Math.log2(n));
+      }
+
+      document.getElementById('statLinearSteps').textContent = linearSteps.toLocaleString();
+      document.getElementById('statBinarySteps').textContent = binarySteps.toLocaleString();
+      document.getElementById('statSetSteps').textContent = '1';
+
+      // Estimate execution time
+      const cpuSpeed = 3e9;
+      const linTime = (linearSteps * 5) / cpuSpeed;
+      const binTime = (binarySteps * 8) / cpuSpeed;
+      const setTime = 12 / cpuSpeed;
+
+      document.getElementById('statLinearTime').textContent = formatSimTime(linTime);
+      document.getElementById('statBinaryTime').textContent = formatSimTime(binTime);
+      document.getElementById('statSetTime').textContent = formatSimTime(setTime);
+    }
+
+    function formatSimTime(secs) {
+      if (secs < 1e-6) return `${(secs * 1e9).toFixed(1)} ns`;
+      if (secs < 1e-3) return `${(secs * 1e6).toFixed(2)} µs`;
+      if (secs < 1) return `${(secs * 1e3).toFixed(3)} ms`;
+      return `${secs.toFixed(4)} sec`;
+    }
+
+    /* ==========================================================================
+       7. KNOWLEDGE CHECK QUIZ
+       ========================================================================== */
+    const quizData = [
+      {
+        q: "Why does Linear Search NOT have a general Big-Theta Θ bound across all inputs?",
+        options: [
+          "Because its time complexity is always non-linear.",
+          "Because its best-case bound Ω(1) and worst-case bound O(n) are asymptotically different.",
+          "Because linear search cannot be implemented in Python.",
+          "Because Big-Theta only applies to recursive functions."
+        ],
+        correct: 1,
+        exp: "Big-Theta Θ requires the function to be simultaneously bounded above and below by the same asymptotic rate (c₁·g(n) ≤ f(n) ≤ c₂·g(n)). Because Linear Search finishes in 1 step if lucky (Ω(1)) but n steps if unlucky (O(n)), no single general Θ bound exists."
+      },
+      {
+        q: "What is the time complexity of the triangular loop where inner loop runs for j in range(i)?",
+        options: [
+          "O(n)",
+          "O(log n)",
+          "O(n²)",
+          "O(n log n)"
+        ],
+        correct: 2,
+        exp: "The inner loop runs 0 + 1 + 2 + ... + (n-1) times. Using Gauss's arithmetic series formula, the sum is n(n-1)/2 = (n² - n)/2. Dropping constants and lower order terms yields O(n²)."
+      },
+      {
+        q: "Apply the Master Theorem to T(n) = 4T(n/2) + n. What is the tight asymptotic bound?",
+        options: [
+          "Θ(n)",
+          "Θ(n log n)",
+          "Θ(n²)",
+          "Θ(n³)"
+        ],
+        correct: 2,
+        exp: "Here a=4, b=2, k=1. The critical exponent is log_b(a) = log₂(4) = 2. Since k = 1 < 2, Case 1 applies (leaves dominate). Thus, T(n) = Θ(n^(log_b a)) = Θ(n²)."
+      },
+      {
+        q: "Why does naive recursive Fibonacci have O(2ⁿ) time complexity but only O(n) space complexity?",
+        options: [
+          "Because Python automatically deletes the recursion tree.",
+          "Because the OS call stack only stores the active branch down the tree (depth n), not all 2ⁿ calls simultaneously.",
+          "Because Fibonacci uses tail-call optimization in Python.",
+          "Because space complexity ignores recursive functions."
+        ],
+        correct: 1,
+        exp: "Even though 2ⁿ total function calls occur over the entire run, the call stack only holds the frames along the current active branch path from root to leaf. The maximum depth is n, resulting in O(n) space."
+      },
+      {
+        q: "In recursive_2.py, recursiveTwo(n) executes an n-iteration loop and then calls recursiveTwo(n-1). What is its recurrence and complexity?",
+        options: [
+          "T(n) = T(n-1) + 1  → O(n)",
+          "T(n) = 2T(n-1) + 1 → O(2ⁿ)",
+          "T(n) = T(n-1) + 2n + 2 → O(n²)",
+          "T(n) = T(n/2) + n  → O(n)"
+        ],
+        correct: 2,
+        exp: "Each call performs 2n+2 steps for the loop and conditional checks, followed by one recursive call on n-1. Substituting gives (2n+2) + (2(n-1)+2) + ... = 2·(n(n+1)/2) + 2n = O(n²)."
+      },
+      {
+        q: "How does Tail Recursion differ from standard linear recursion?",
+        options: [
+          "The recursive call is the absolute last operation performed before returning, enabling stack frame reuse.",
+          "It uses a while loop instead of a function call.",
+          "It divides the problem size by 2 instead of subtracting 1.",
+          "It is always O(log n) time."
+        ],
+        correct: 0,
+        exp: "In tail recursion, the function returns the result of the recursive call directly with no pending operations (e.g. multiplications). Compilers with Tail Call Optimization (TCO) can reuse the same stack frame for O(1) space."
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizUserAnswers = {};
+
+    function renderQuiz() {
+      const q = quizData[currentQuizIdx];
+      const container = document.getElementById('quizContainer');
+      const answered = quizUserAnswers[currentQuizIdx] !== undefined;
+      const userChoice = quizUserAnswers[currentQuizIdx];
+
+      let optionsHtml = '';
+      q.options.forEach((opt, idx) => {
+        let cls = 'quiz-option';
+        if (answered) {
+          if (idx === q.correct) cls += ' correct';
+          else if (idx === userChoice) cls += ' wrong';
+        }
+        optionsHtml += `
+          <div class="${cls}" onclick="handleQuizAnswer(${idx})">
+            <span style="font-family: var(--font-mono); font-weight: 700; width: 20px;">${String.fromCharCode(65 + idx)}.</span>
+            <span>${opt}</span>
+          </div>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="quiz-q-num">Question ${currentQuizIdx + 1} of ${quizData.length}</div>
+        <div class="quiz-q-text">${q.q}</div>
+        <div class="quiz-options">${optionsHtml}</div>
+        <div class="quiz-explanation" id="quizExp" style="display: ${answered ? 'block' : 'none'};">
+          <strong>💡 Explanation:</strong> ${q.exp}
+        </div>
+      `;
+
+      updateQuizScore();
+    }
+
+    function handleQuizAnswer(idx) {
+      if (quizUserAnswers[currentQuizIdx] !== undefined) return;
+      quizUserAnswers[currentQuizIdx] = idx;
+      renderQuiz();
+    }
+
+    function nextQuizQ() {
+      if (currentQuizIdx < quizData.length - 1) {
+        currentQuizIdx++;
+        renderQuiz();
+      }
+    }
+
+    function prevQuizQ() {
+      if (currentQuizIdx > 0) {
+        currentQuizIdx--;
+        renderQuiz();
+      }
+    }
+
+    function updateQuizScore() {
+      let score = 0;
+      Object.keys(quizUserAnswers).forEach(k => {
+        if (quizUserAnswers[k] === quizData[k].correct) score++;
+      });
+      document.getElementById('quizScoreDisplay').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    /* ==========================================================================
+       8. WINDOW ONLOAD INITIALIZER
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initBigOChart();
+      solveMasterTheorem();
+      initRecursionVisualizer();
+      updateLoopAnalyzer();
+      runSearchSandbox();
+      renderQuiz();
+
+      // Handle window resize for responsive canvas
+      window.addEventListener('resize', () => {
+        updateBigOChart();
+      });
+    });
+  </script>
+</body>
+</html>

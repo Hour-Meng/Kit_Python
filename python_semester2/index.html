@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python DSA Masterclass (Units 1 - 4) | Interactive Study Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f17;
+            --bg-secondary: #121826;
+            --bg-card: #182234;
+            --bg-card-hover: #1f2c42;
+            --border-subtle: #26354f;
+            --border-focus: #3b82f6;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #38bdf8;
+            --accent-teal: #2dd4bf;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #f43f5e;
+            --accent-indigo: #818cf8;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.5);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(18, 24, 38, 0.95) 0%, rgba(11, 15, 23, 0.8) 100%);
+            border-bottom: 1px solid var(--border-subtle);
+            backdrop-filter: blur(12px);
+            padding: 3rem 1.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .header-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .stat-value {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .section-heading {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-heading::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 1.35rem;
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 640px) {
+            .units-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .unit-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        .unit-header {
+            padding: 1.75rem 2rem 1.25rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .unit-number {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-sm);
+            letter-spacing: 0.05em;
+        }
+
+        .unit-1 .unit-number { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); }
+        .unit-2 .unit-number { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); }
+        .unit-3 .unit-number { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); }
+        .unit-4 .unit-number { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); }
+
+        .unit-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0.5rem;
+        }
+
+        .unit-body {
+            padding: 1.75rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .unit-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .topic-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topic-tag {
+            font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
+            background: var(--bg-card);
+            color: #cbd5e1;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .visualizer-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+        }
+
+        .visualizer-list-title {
+            font-size: 0.825rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+
+        .visualizer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.875rem;
+            color: #e2e8f0;
+            margin-bottom: 0.4rem;
+        }
+
+        .visualizer-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .visualizer-item::before {
+            content: '✦';
+            color: var(--accent-blue);
+            font-size: 0.8rem;
+        }
+
+        .unit-footer {
+            padding: 1.25rem 2rem 1.75rem;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(18, 24, 38, 0.6);
+        }
+
+        .launch-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.95rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.975rem;
+            text-decoration: none;
+            color: #ffffff;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        .unit-1 .launch-btn { background: #0284c7; }
+        .unit-1 .launch-btn:hover { background: #0369a1; }
+
+        .unit-2 .launch-btn { background: #059669; }
+        .unit-2 .launch-btn:hover { background: #047857; }
+
+        .unit-3 .launch-btn { background: #d97706; }
+        .unit-3 .launch-btn:hover { background: #b45309; }
+
+        .unit-4 .launch-btn { background: #e11d48; }
+        .unit-4 .launch-btn:hover { background: #be123c; }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            background: var(--bg-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-badge">Python Semester 2 • Comprehensive Interactive Suite</div>
+        <h1>Data Structures & Algorithms</h1>
+        <p class="header-subtitle">
+            Interactive masterclasses synthesizing all code, formal theorems, complexity analysis, and live visualizers from Unit 1 to Unit 4.
+        </p>
+    </header>
+
+    <main class="container">
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-value">4 Units</span>
+                <span class="stat-label">Complete DSA Curriculum</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">56 Files</span>
+                <span class="stat-label">Python Source Files Analyzed</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">16+ Simulators</span>
+                <span class="stat-label">Live Interactive Visualizers</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">100% Standalone</span>
+                <span class="stat-label">Self-Contained Interactive HTML</span>
+            </div>
+        </div>
+
+        <h2 class="section-heading">Curriculum Units & Interactive Modules</h2>
+
+        <div class="units-grid">
+
+            <!-- Unit 1 -->
+            <div class="unit-card unit-1">
+                <div class="unit-header">
+                    <div>
+                        <span class="unit-number">UNIT 01</span>
+                        <h3 class="unit-title">Complexity Analysis & Recurrences</h3>
+                    </div>
+                </div>
+                <div class="unit-body">
+                    <p class="unit-desc">
+                        Asymptotic notations (Big-O, Omega, Theta), 7 fundamental complexity functions, step-counting summation rules, the Master Theorem with all 3 cases, Call Stack mechanics, and Substitution Method for recursion.
+                    </p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Big-O / Ω / Θ</span>
+                        <span class="topic-tag">Master Theorem</span>
+                        <span class="topic-tag">Recursion Trees</span>
+                        <span class="topic-tag">Loop Step Counting</span>
+                    </div>
+                    <div class="visualizer-list">
+                        <div class="visualizer-list-title">Embedded Visualizers & Solvers</div>
+                        <div class="visualizer-item">Dynamic Big-O Growth Curves Plotter (1 to 1000 N)</div>
+                        <div class="visualizer-item">Step-by-Step Master Theorem Recurrence Solver</div>
+                        <div class="visualizer-item">Recursion Call Stack & Node Tree Animator</div>
+                    </div>
+                </div>
+                <div class="unit-footer">
+                    <a href="Unit1/unit1_interactive_summary.html" class="launch-btn">
+                        Launch Unit 1 Masterclass <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Unit 2 -->
+            <div class="unit-card unit-2">
+                <div class="unit-header">
+                    <div>
+                        <span class="unit-number">UNIT 02</span>
+                        <h3 class="unit-title">Arrays, Searching & Sorting</h3>
+                    </div>
+                </div>
+                <div class="unit-body">
+                    <p class="unit-desc">
+                        Contiguous memory addressing, dynamic array buffer doubling, Linear Search vs Binary Search bounds, Elementary sorts (Bubble, Selection, Insertion), and Advanced sorts (Merge, Quick with Lomuto partition, Bucket Sort).
+                    </p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Contiguous RAM</span>
+                        <span class="topic-tag">Binary Search</span>
+                        <span class="topic-tag">Quick & Merge Sort</span>
+                        <span class="topic-tag">Bucket Sort</span>
+                    </div>
+                    <div class="visualizer-list">
+                        <div class="visualizer-list-title">Embedded Visualizers & Solvers</div>
+                        <div class="visualizer-item">Universal Sorting Playground (6 algorithms step-by-step)</div>
+                        <div class="visualizer-item">Search Arena: Linear Scan vs Binary Search Pointers</div>
+                        <div class="visualizer-item">RAM Address Offset & Shifting Simulator</div>
+                    </div>
+                </div>
+                <div class="unit-footer">
+                    <a href="Unit2/unit2_interactive_summary.html" class="launch-btn">
+                        Launch Unit 2 Masterclass <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Unit 3 -->
+            <div class="unit-card unit-3">
+                <div class="unit-header">
+                    <div>
+                        <span class="unit-number">UNIT 03</span>
+                        <h3 class="unit-title">Linked Lists & Pointers</h3>
+                    </div>
+                </div>
+                <div class="unit-body">
+                    <p class="unit-desc">
+                        Singly, Doubly, Circular Singly, and Circular Doubly Linked Lists. Pointer re-wiring mechanics, 3-pointer in-place reversal, CPU cache locality vs RAM pointer chasing, polynomial arithmetic, and bug autopsies.
+                    </p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Singly & Doubly</span>
+                        <span class="topic-tag">Circular Lists</span>
+                        <span class="topic-tag">Pointer Rewiring</span>
+                        <span class="topic-tag">In-Place Reversal</span>
+                    </div>
+                    <div class="visualizer-list">
+                        <div class="visualizer-list-title">Embedded Visualizers & Solvers</div>
+                        <div class="visualizer-item">Universal 4-Mode Linked List Sandbox & Pointer Rewirer</div>
+                        <div class="visualizer-item">Step-by-Step 3-Pointer In-Place Reversal Animator</div>
+                        <div class="visualizer-item">CPU Cache Lines vs Heap Pointer Chasing Simulator</div>
+                    </div>
+                </div>
+                <div class="unit-footer">
+                    <a href="Unit3/unit3_interactive_summary.html" class="launch-btn">
+                        Launch Unit 3 Masterclass <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Unit 4 -->
+            <div class="unit-card unit-4">
+                <div class="unit-header">
+                    <div>
+                        <span class="unit-number">UNIT 04</span>
+                        <h3 class="unit-title">Stacks, Queues, Deques & Applications</h3>
+                    </div>
+                </div>
+                <div class="unit-body">
+                    <p class="unit-desc">
+                        LIFO Stacks (6 implementations) & FIFO Queues. The O(n) pop(0) anti-pattern, Circular Queue modulo arithmetic, Deques, Shunting-Yard Infix to Postfix conversion, Postfix expression evaluation, and Bracket matching.
+                    </p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">LIFO / FIFO</span>
+                        <span class="topic-tag">Circular Ring Buffer</span>
+                        <span class="topic-tag">Shunting-Yard</span>
+                        <span class="topic-tag">Bracket Matching</span>
+                    </div>
+                    <div class="visualizer-list">
+                        <div class="visualizer-list-title">Embedded Visualizers & Solvers</div>
+                        <div class="visualizer-item">LIFO Canister Tube & FIFO Pipeline Sandbox</div>
+                        <div class="visualizer-item">Circular Queue Modulo Ring Buffer Visualizer</div>
+                        <div class="visualizer-item">Live Shunting-Yard Infix to Postfix & Evaluator</div>
+                    </div>
+                </div>
+                <div class="unit-footer">
+                    <a href="Unit4/unit4_interactive_summary.html" class="launch-btn">
+                        Launch Unit 4 Masterclass <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Python Semester 2 DSA Interactive Learning Suite • Generated with specialized subagent deep synthesis</p>
+    </footer>
+
+</body>
+</html>
